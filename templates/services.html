@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - Nova Room Spa{% endblock %}
+{% block meta_description %}Discover luxury spa services at Nova Room. Massage therapy, facials, body treatments, and home massage services in Texas.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Our Services</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Services</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section">
+    <div class="container">
+        <!-- Category Navigation -->
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem;">
+            <a href="{{ url_for('services') }}" class="btn btn-sm {{ 'btn-primary' if not current_category else 'btn-outline' }}">All Services</a>
+            {% for cat in categories %}
+            <a href="{{ url_for('services', category=cat[0]) }}" class="btn btn-sm {{ 'btn-primary' if current_category == cat[0] else 'btn-outline' }}">{{ cat[0] }}</a>
+            {% endfor %}
+        </div>
+
+        <!-- Services Grid -->
+        {% if services.items %}
+        <div class="services-grid">
+            {% for service in services.items %}
+            <div class="service-card hover-lift" data-reveal>
+                <div class="service-image">
+                    {% if service.image %}
+                    <img src="{{ service.image }}" alt="{{ service.name }}" loading="lazy">
+                    {% else %}
+                    <div style="background:linear-gradient(135deg,#0d9488,#115e59);height:250px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,0.3);">✦</div>
+                    {% endif %}
+                    {% if service.is_featured %}
+                    <span class="service-badge">Popular</span>
+                    {% endif %}
+                    {% if service.is_home_service %}
+                    <span class="service-badge" style="background:linear-gradient(135deg,#e11d48,#be123c);">Home Service</span>
+                    {% endif %}
+                </div>
+                <div class="service-body">
+                    <span class="service-category">{{ service.category }}</span>
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.short_description or service.description[:120] }}</p>
+                    
+                    <div class="service-meta">
+                        <span class="service-price">${{ "%.0f"|format(service.price) }}</span>
+                        {% if service.home_service_price %}
+                        <span style="font-size:0.8rem;color:var(--text-muted);">Home: ${{ "%.0f"|format(service.home_service_price) }}</span>
+                        {% endif %}
+                        <span class="service-duration">{{ service.duration }} min</span>
+                    </div>
+                    
+                    <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+                        <a href="{{ url_for('service_detail', slug=service.slug) }}" class="btn btn-outline btn-sm">Details</a>
+                        <a href="{{ url_for('book') }}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if services.pages > 1 %}
+        <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:3rem;">
+            {% if services.has_prev %}
+            <a href="{{ url_for('services', page=services.prev_num, category=current_category) }}" class="btn btn-sm btn-outline">← Previous</a>
+            {% endif %}
+            {% for page_num in services.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                {% if page_num %}
+                <a href="{{ url_for('services', page=page_num, category=current_category) }}" class="btn btn-sm {{ 'btn-primary' if page_num == services.page else 'btn-outline' }}">{{ page_num }}</a>
+                {% else %}
+                <span style="padding:0.5rem;">...</span>
+                {% endif %}
+            {% endfor %}
+            {% if services.has_next %}
+            <a href="{{ url_for('services', page=services.next_num, category=current_category) }}" class="btn btn-sm btn-outline">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center" style="padding:4rem 0;">
+            <div style="font-size:4rem;margin-bottom:1rem;">💆</div>
+            <h3>No Services Found</h3>
+            <p style="color:var(--text-muted);">Check back soon for new services or <a href="{{ url_for('services') }}">view all</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Membership Plans</span>
+            <h2 class="section-title">Save with Memberships</h2>
+            <div class="divider"></div>
+            <p class="section-description">Enjoy exclusive benefits and savings with our membership plans</p>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;">
+            <div class="pricing-card" style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <h3>Monthly</h3>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);margin:1rem 0;">$99<span style="font-size:1rem;color:var(--text-muted);">/mo</span></div>
+                <p style="color:var(--text-muted);margin-bottom:1rem;">Perfect for regular relaxation</p>
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 1 massage per month</li>
+                    <li style="padding:0.4rem 0;">✓ 10% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ Priority booking</li>
+                    <li style="padding:0.4rem 0;">✓ Member-only hours</li>
+                </ul>
+                <a href="{{ url_for('memberships') }}" class="btn btn-outline btn-block">Learn More</a>
+            </div>
+            
+            <div class="pricing-card" style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow-lg);border:2px solid var(--emerald);position:relative;">
+                <span style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--emerald);color:white;padding:0.3rem 1.5rem;border-radius:50px;font-size:0.75rem;font-weight:700;">Most Popular</span>
+                <h3>Quarterly</h3>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);margin:1rem 0;">$249<span style="font-size:1rem;color:var(--text-muted);">/qtr</span></div>
+                <p style="color:var(--text-muted);margin-bottom:1rem;">Save 15% vs monthly</p>
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 4 massages per quarter</li>
+                    <li style="padding:0.4rem 0;">✓ 20% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ Free aromatherapy upgrade</li>
+                    <li style="padding:0.4rem 0;">✓ Priority booking</li>
+                    <li style="padding:0.4rem 0;">✓ Guest pass included</li>
+                </ul>
+                <a href="{{ url_for('memberships') }}" class="btn btn-primary btn-block">Get Started</a>
+            </div>
+            
+            <div class="pricing-card" style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <h3>Annual</h3>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);margin:1rem 0;">$899<span style="font-size:1rem;color:var(--text-muted);">/yr</span></div>
+                <p style="color:var(--text-muted);margin-bottom:1rem;">Best value - Save 25%</p>
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 18 massages per year</li>
+                    <li style="padding:0.4rem 0;">✓ 30% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ Free VIP upgrades</li>
+                    <li style="padding:0.4rem 0;">✓ Exclusive events access</li>
+                    <li style="padding:0.4rem 0;">✓ Birthday special</li>
+                    <li style="padding:0.4rem 0;">✓ 2 guest passes</li>
+                </ul>
+                <a href="{{ url_for('memberships') }}" class="btn btn-outline btn-block">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Not Sure Which Service to Choose?</h2>
+        <p>Contact us for a personalized recommendation from our wellness experts.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="tel:+15125637928" class="btn btn-outline-light btn-lg">+1 (512) 563-7928</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

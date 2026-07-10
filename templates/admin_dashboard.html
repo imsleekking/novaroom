@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Nova Room Spa{% endblock %}
+
+{% block body_class %}admin-page{% endblock %}
+
+{% block content %}
+<div style="display:flex;min-height:100vh;">
+    <!-- Admin Sidebar -->
+    <aside style="width:260px;background:var(--dark);color:white;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform 0.3s;" id="admin-sidebar">
+        <div style="padding:1.5rem;text-align:center;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <a href="{{ url_for('home') }}" style="text-decoration:none;">
+                <span class="logo-text" style="color:white;">NOVA ROOM</span>
+            </a>
+            <span style="display:inline-block;background:var(--emerald);color:white;padding:0.2rem 0.75rem;border-radius:50px;font-size:0.7rem;font-weight:700;margin-top:0.5rem;">Admin Panel</span>
+        </div>
+        
+        <div style="padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:0.75rem;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;">
+                {{ current_user.first_name[:1] }}{{ current_user.last_name[:1] }}
+            </div>
+            <div>
+                <strong style="font-size:0.9rem;">{{ current_user.full_name }}</strong>
+                <span style="display:block;font-size:0.75rem;color:var(--emerald-light);">Administrator</span>
+            </div>
+        </div>
+        
+        <nav style="padding:1rem 0;">
+            <div style="padding:0 1.5rem;margin-bottom:0.75rem;">
+                <span style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);">Main Navigation</span>
+            </div>
+            <a href="{{ url_for('admin_dashboard') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:white;text-decoration:none;font-size:0.85rem;background:rgba(13,148,136,0.2);border-left:3px solid var(--emerald);">📊 Dashboard</a>
+            <a href="{{ url_for('admin_chat') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">💬 Chat <span style="margin-left:auto;background:#e74c3c;color:white;padding:0.15rem 0.5rem;border-radius:50px;font-size:0.7rem;">Live</span></a>
+            <a href="{{ url_for('admin_manage_services') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">✨ Manage Services</a>
+            <a href="{{ url_for('admin_users') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">👥 Users</a>
+            <a href="{{ url_for('admin_payments') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">💳 Payments</a>
+            
+            <div style="padding:0 1.5rem;margin:1rem 0 0.75rem;">
+                <span style="font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);">Content Management</span>
+            </div>
+            <a href="{{ url_for('blog') }}" target="_blank" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">📝 Blog</a>
+            <a href="{{ url_for('faq') }}" target="_blank" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">❓ FAQ</a>
+            
+            <div style="padding:0 1.5rem;margin:1rem 0 0.75rem;"></div>
+            <a href="{{ url_for('home') }}" target="_blank" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">🏠 View Website</a>
+            <a href="{{ url_for('logout') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">🚪 Logout</a>
+        </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main style="flex:1;margin-left:260px;">
+        <!-- Admin Header -->
+        <header style="background:var(--white);padding:0.75rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <button id="admin-sidebar-toggle" style="background:none;border:none;font-size:1.5rem;cursor:pointer;display:none;">☰</button>
+                <h2 style="font-size:1.2rem;margin:0;">📊 Dashboard Overview</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <a href="{{ url_for('book') }}" class="btn btn-primary btn-sm">➕ New Booking</a>
+                <a href="{{ url_for('home') }}" class="btn btn-sm btn-outline" target="_blank">👁️ View Site</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">🚪 Logout</a>
+            </div>
+        </header>
+        
+        <!-- Admin Content -->
+        <div style="padding:2rem;">
+            <!-- Stats -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:2rem;">
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border-left:4px solid #3498db;">
+                    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">👥 Total Users</div>
+                    <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;">{{ total_users }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border-left:4px solid #2ecc71;">
+                    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">📅 Total Bookings</div>
+                    <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;">{{ total_bookings }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border-left:4px solid var(--emerald);">
+                    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">💰 Total Revenue</div>
+                    <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--emerald);">${{ "%.0f"|format(total_revenue) }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border-left:4px solid #9b59b6;">
+                    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">📌 Today's Bookings</div>
+                    <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;">{{ today_bookings }}</div>
+                </div>
+            </div>
+            
+            <!-- Chart -->
+            <div style="background:white;border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:2rem;">
+                <h3 style="margin-bottom:1rem;">📈 Revenue Overview (Last 30 Days)</h3>
+                <canvas id="revenue-chart" data-labels='{{ chart_labels|tojson }}' data-values='{{ chart_data|tojson }}' height="100" style="max-height:300px;"></canvas>
+            </div>
+            
+            <!-- Recent Bookings -->
+            <div style="background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:2rem;">
+                <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                    <h3 style="margin:0;">📋 Recent Bookings</h3>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:var(--cream);">
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Booking #</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Client</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Service</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Date</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Amount</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:0.75rem 1rem;font-weight:600;">{{ booking.booking_number }}</td>
+                                <td style="padding:0.75rem 1rem;">{{ booking.client.full_name if booking.client else 'Guest' }}</td>
+                                <td style="padding:0.75rem 1rem;">{{ booking.service.name }}</td>
+                                <td style="padding:0.75rem 1rem;">{{ booking.booking_date.strftime('%b %d, %Y') }}</td>
+                                <td style="padding:0.75rem 1rem;">${{ "%.0f"|format(booking.total) }}</td>
+                                <td style="padding:0.75rem 1rem;">
+                                    <span style="padding:0.2rem 0.75rem;border-radius:50px;font-size:0.75rem;font-weight:600;
+                                        {% if booking.status == 'confirmed' %}background:#d1fae5;color:#065f46;
+                                        {% elif booking.status == 'pending' %}background:#fef3c7;color:#92400e;
+                                        {% elif booking.status == 'completed' %}background:#dbeafe;color:#1e40af;
+                                        {% else %}background:#fee2e2;color:#991b1b;{% endif %}">
+                                        {{ booking.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Recent Payments -->
+            <div style="background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--border);">
+                    <h3 style="margin:0;">💳 Recent Payments</h3>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:var(--cream);">
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Client</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Amount</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Method</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Date</th>
+                                <th style="padding:0.75rem 1rem;text-align:left;font-size:0.8rem;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in recent_payments %}
+                            <tr style="border-bottom:1px solid var(--border);">
+                                <td style="padding:0.75rem 1rem;">{{ payment.payer.full_name }}</td>
+                                <td style="padding:0.75rem 1rem;">${{ "%.0f"|format(payment.amount) }}</td>
+                                <td style="padding:0.75rem 1rem;">{{ payment.payment_method }}</td>
+                                <td style="padding:0.75rem 1rem;">{{ payment.created_at.strftime('%b %d, %Y') }}</td>
+                                <td style="padding:0.75rem 1rem;">
+                                    <span style="padding:0.2rem 0.75rem;border-radius:50px;font-size:0.75rem;font-weight:600;
+                                        {% if payment.status == 'completed' %}background:#d1fae5;color:#065f46;
+                                        {% elif payment.status == 'pending' %}background:#fef3c7;color:#92400e;
+                                        {% else %}background:#fee2e2;color:#991b1b;{% endif %}">
+                                        {{ payment.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    document.getElementById('admin-sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('admin-sidebar');
+        sidebar.style.transform = sidebar.style.transform === 'translateX(0px)' ? 'translateX(-100%)' : 'translateX(0px)';
+    });
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const revenueCtx = document.getElementById('revenue-chart');
+        if (revenueCtx) {
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: JSON.parse(revenueCtx.dataset.labels || '[]'),
+                    datasets: [{ label: 'Revenue', data: JSON.parse(revenueCtx.dataset.values || '[]'), borderColor: '#0d9488', backgroundColor: 'rgba(13,148,136,0.1)', borderWidth: 2, tension: 0.4, fill: true, pointBackgroundColor: '#0d9488', pointRadius: 3, pointHoverRadius: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: function(v) { return '$' + v.toLocaleString(); } } } } }
+            });
+        }
+    });
+    
+    document.querySelectorAll('#admin-sidebar a').forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 991) document.getElementById('admin-sidebar').style.transform = 'translateX(-100%)';
+        });
+    });
+</script>
+<style>
+    @media (max-width: 991px) { #admin-sidebar { transform: translateX(-100%); } #admin-sidebar-toggle { display: block !important; } main { margin-left: 0 !important; } }
+</style>
+{% endblock %}

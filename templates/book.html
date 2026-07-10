@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - Nova Room Spa{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Book Your Appointment</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Book Appointment</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section class="section">
+    <div class="container" style="max-width:900px;">
+        
+        <!-- Booking Progress -->
+        <div style="margin-bottom:3rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                <div style="text-align:center;flex:1;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--emerald);color:white;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">1</div>
+                    <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--emerald);font-weight:600;">Select Service</p>
+                </div>
+                <div style="flex:1;height:2px;background:var(--border);"></div>
+                <div style="text-align:center;flex:1;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--border);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">2</div>
+                    <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--text-muted);">Date & Time</p>
+                </div>
+                <div style="flex:1;height:2px;background:var(--border);"></div>
+                <div style="text-align:center;flex:1;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--border);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">3</div>
+                    <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--text-muted);">Your Details</p>
+                </div>
+                <div style="flex:1;height:2px;background:var(--border);"></div>
+                <div style="text-align:center;flex:1;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:var(--border);color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">4</div>
+                    <p style="font-size:0.75rem;margin-top:0.5rem;color:var(--text-muted);">Confirm</p>
+                </div>
+            </div>
+            <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
+                <div style="height:100%;width:25%;background:var(--emerald);border-radius:2px;transition:width 0.3s;"></div>
+            </div>
+        </div>
+        
+        <form id="booking-form" method="POST" action="{{ url_for('book') }}" data-validate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <!-- Step 1: Select Service -->
+            <div class="booking-step" data-step="1">
+                <div style="margin-bottom:2rem;">
+                    <h2 style="font-size:1.8rem;">Select Your Service</h2>
+                    <p style="color:var(--text-muted);">Choose from our range of luxury spa treatments</p>
+                </div>
+                
+                <!-- Category Filter -->
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+                    <button type="button" class="btn btn-sm btn-primary filter-btn" data-category="all">All Services</button>
+                    <button type="button" class="btn btn-sm btn-outline filter-btn" data-category="Massage">Massage</button>
+                    <button type="button" class="btn btn-sm btn-outline filter-btn" data-category="Facial">Facial</button>
+                    <button type="button" class="btn btn-sm btn-outline filter-btn" data-category="Nail Care">Nail Care</button>
+                    <button type="button" class="btn btn-sm btn-outline filter-btn" data-category="Home Service">Home Service</button>
+                </div>
+                
+                <!-- Services Grid -->
+                <div class="services-grid" id="services-grid">
+                    {% for service in services %}
+                    <div class="service-card" 
+                         data-service-id="{{ service.id }}"
+                         data-price="{{ service.price }}"
+                         data-home-price="{{ service.home_service_price or service.price }}"
+                         data-duration="{{ service.duration }}"
+                         data-category="{{ service.category }}"
+                         style="cursor:pointer;"
+                         onclick="selectService(this, {{ service.id }}, '{{ service.name }}', {{ service.price }}, {{ service.duration }})">
+                        <div class="service-image">
+                            {% if service.image %}
+                            <img src="{{ service.image }}" alt="{{ service.name }}" loading="lazy">
+                            {% else %}
+                            <div style="background:linear-gradient(135deg,var(--emerald),var(--teal));height:200px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.3);">✦</div>
+                            {% endif %}
+                            {% if service.is_featured %}
+                            <span class="service-badge">Popular</span>
+                            {% endif %}
+                            {% if service.is_home_service %}
+                            <span class="service-badge" style="background:linear-gradient(135deg,#e11d48,#be123c);">Home</span>
+                            {% endif %}
+                        </div>
+                        <div class="service-body">
+                            <span class="service-category">{{ service.category }}</span>
+                            <h3>{{ service.name }}</h3>
+                            <p style="font-size:0.85rem;color:var(--text-muted);">{{ service.short_description or '' }}</p>
+                            <div class="service-meta">
+                                <span class="service-price">${{ "%.0f"|format(service.price) }}</span>
+                                <span class="service-duration">{{ service.duration }} min</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Step 2: Choose Date & Time -->
+            <div class="booking-step" data-step="2" style="display:none;">
+                <div style="margin-bottom:2rem;">
+                    <h2 style="font-size:1.8rem;">Choose Date & Time</h2>
+                    <p style="color:var(--text-muted);">Select your preferred appointment date and time</p>
+                </div>
+                
+                <!-- Selected Service Info -->
+                <div style="background:var(--cream);padding:1rem 1.5rem;border-radius:var(--radius-lg);margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <strong id="selected-service-name">No service selected</strong>
+                        <span style="color:var(--text-muted);font-size:0.85rem;display:block;" id="selected-service-info"></span>
+                    </div>
+                    <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--emerald);" id="selected-service-price"></span>
+                </div>
+                
+                <!-- Booking Type -->
+                <div style="margin-bottom:2rem;">
+                    <h4 style="margin-bottom:1rem;">Booking Type</h4>
+                    <div style="display:flex;gap:1rem;">
+                        <button type="button" class="btn btn-primary booking-type-btn" data-booking-type="in_store" style="flex:1;padding:1rem;">
+                            🏢 In-Store<br><small style="font-weight:400;">Visit our spa</small>
+                        </button>
+                        <button type="button" class="btn btn-outline booking-type-btn" data-booking-type="home_service" style="flex:1;padding:1rem;">
+                            🏠 Home Service<br><small style="font-weight:400;">$1,200+</small>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Address Section -->
+                <div id="address-section" style="display:none;margin-bottom:2rem;">
+                    <h4 style="margin-bottom:1rem;">📍 Service Address</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div class="form-group">
+                            <label>Street Address *</label>
+                            <input type="text" name="address" class="form-control" placeholder="123 Main Street">
+                        </div>
+                        <div class="form-group">
+                            <label>Apt/Suite</label>
+                            <input type="text" name="address_line2" class="form-control" placeholder="Apt 4B">
+                        </div>
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" name="city" class="form-control" placeholder="Austin">
+                        </div>
+                        <div class="form-group">
+                            <label>State *</label>
+                            <select name="state" class="form-control"><option value="TX">Texas</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>ZIP Code *</label>
+                            <input type="text" name="zip_code" class="form-control" placeholder="73301">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Date & Time -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+                    <div>
+                        <h4 style="margin-bottom:0.75rem;">📅 Select Date</h4>
+                        <input type="date" id="booking-date" name="booking_date" class="form-control" required style="width:100%;">
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom:0.75rem;">🕐 Select Time</h4>
+                        <div id="time-slots" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
+                            <p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:2rem;">Select a date to see available times</p>
+                        </div>
+                        <input type="hidden" id="booking-time" name="booking_time">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Your Details -->
+            <div class="booking-step" data-step="3" style="display:none;">
+                <div style="margin-bottom:2rem;">
+                    <h2 style="font-size:1.8rem;">Your Details</h2>
+                    <p style="color:var(--text-muted);">Provide your contact information</p>
+                </div>
+                
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" class="form-control" required value="{{ current_user.first_name if current_user.is_authenticated else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" class="form-control" required value="{{ current_user.last_name if current_user.is_authenticated else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" class="form-control" required value="{{ current_user.email if current_user.is_authenticated else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" name="phone" class="form-control" required value="{{ current_user.phone if current_user.is_authenticated else '' }}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Special Requests or Notes</label>
+                    <textarea name="special_requests" class="form-control" rows="3" placeholder="Any allergies, preferences, or special requests..."></textarea>
+                </div>
+                
+                {% if not current_user.is_authenticated %}
+                <div style="background:var(--cream);padding:1rem;border-radius:var(--radius-lg);text-align:center;">
+                    <p>Have an account? <a href="{{ url_for('login') }}" style="font-weight:600;">Sign in</a> for faster booking.</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Step 4: Confirm -->
+            <div class="booking-step" data-step="4" style="display:none;">
+                <div style="margin-bottom:2rem;">
+                    <h2 style="font-size:1.8rem;">Confirm & Pay</h2>
+                    <p style="color:var(--text-muted);">Review your booking and choose payment method</p>
+                </div>
+                
+                <!-- Booking Summary -->
+                <div id="booking-summary" style="background:var(--cream);border-radius:var(--radius-xl);padding:2rem;margin-bottom:2rem;">
+                    <h4 style="margin-bottom:1rem;">📋 Booking Summary</h4>
+                    <div id="summary-content">
+                        <p style="color:var(--text-muted);">Please complete all steps to see your booking summary.</p>
+                    </div>
+                </div>
+                
+                <!-- Payment Method -->
+                <div style="margin-bottom:2rem;">
+                    <h4 style="margin-bottom:1rem;">💳 Payment Method</h4>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;">
+                        <label style="display:block;text-align:center;padding:1rem;border:2px solid var(--emerald);border-radius:var(--radius-lg);cursor:pointer;background:rgba(13,148,136,0.05);">
+                            <div style="font-size:1.5rem;">🎁</div>
+                            <span style="font-size:0.8rem;font-weight:600;">Gift Card</span>
+                        </label>
+                        <label style="display:block;text-align:center;padding:1rem;border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;">
+                            <div style="font-size:1.5rem;">💵</div>
+                            <span style="font-size:0.8rem;font-weight:600;">Cash App</span>
+                        </label>
+                        <label style="display:block;text-align:center;padding:1rem;border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;">
+                            <div style="font-size:1.5rem;">🅿️</div>
+                            <span style="font-size:0.8rem;font-weight:600;">PayPal</span>
+                        </label>
+                        <label style="display:block;text-align:center;padding:1rem;border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;">
+                            <div style="font-size:1.5rem;">₿</div>
+                            <span style="font-size:0.8rem;font-weight:600;">Bitcoin</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- CEO Request -->
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:flex;align-items:center;gap:0.75rem;cursor:pointer;">
+                        <input type="checkbox" name="is_ceo_request" id="ceo-request" style="accent-color:var(--emerald);width:18px;height:18px;">
+                        <span>This is a VIP/CEO Request (Nora Rockefeller)</span>
+                    </label>
+                    <div id="ceo-notes-section" style="display:none;margin-top:0.75rem;">
+                        <textarea name="ceo_notes" class="form-control" placeholder="Additional notes for CEO request..." rows="2"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Terms -->
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:flex;align-items:center;gap:0.75rem;cursor:pointer;">
+                        <input type="checkbox" required style="accent-color:var(--emerald);width:18px;height:18px;">
+                        <span style="font-size:0.9rem;">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Cancellation Policy</a></span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-outline btn-lg" id="prev-step" style="display:none;">← Previous</button>
+                <button type="button" class="btn btn-primary btn-lg" id="next-step" style="margin-left:auto;">Continue →</button>
+                <button type="submit" class="btn btn-primary btn-lg" id="submit-booking" style="display:none;">Complete Booking ✓</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Service selection
+let selectedServiceId = null;
+let selectedServiceName = '';
+let selectedServicePrice = 0;
+let selectedServiceDuration = 0;
+let currentStep = 1;
+
+function selectService(card, id, name, price, duration) {
+    document.querySelectorAll('.service-card').forEach(c => c.style.border = '1px solid var(--border)');
+    card.style.border = '2px solid var(--emerald)';
+    card.style.boxShadow = '0 0 0 3px rgba(13,148,136,0.2)';
+    
+    selectedServiceId = id;
+    selectedServiceName = name;
+    selectedServicePrice = price;
+    selectedServiceDuration = duration;
+    
+    document.getElementById('selected-service-name').textContent = name;
+    document.getElementById('selected-service-info').textContent = duration + ' minutes';
+    document.getElementById('selected-service-price').textContent = '$' + price;
+    
+    document.getElementById('next-step').style.display = '';
+}
+
+// Step navigation
+document.getElementById('next-step').addEventListener('click', function() {
+    if (currentStep === 1 && !selectedServiceId) {
+        alert('Please select a service first.');
+        return;
+    }
+    if (currentStep < 4) {
+        currentStep++;
+        showStep(currentStep);
+    }
+});
+
+document.getElementById('prev-step').addEventListener('click', function() {
+    if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+    }
+});
+
+function showStep(step) {
+    document.querySelectorAll('.booking-step').forEach(s => s.style.display = 'none');
+    document.querySelector(`.booking-step[data-step="${step}"]`).style.display = '';
+    
+    document.getElementById('prev-step').style.display = step > 1 ? '' : 'none';
+    
+    if (step === 4) {
+        document.getElementById('next-step').style.display = 'none';
+        document.getElementById('submit-booking').style.display = '';
+        updateSummary();
+    } else {
+        document.getElementById('next-step').style.display = '';
+        document.getElementById('submit-booking').style.display = 'none';
+    }
+    
+    // Update progress
+    const progressBar = document.querySelectorAll('[style*="height:100%"]')[0];
+    if (progressBar) progressBar.style.width = (step / 4) * 100 + '%';
+}
+
+function updateSummary() {
+    const date = document.getElementById('booking-date').value;
+    const time = document.getElementById('booking-time').value;
+    const summary = document.getElementById('summary-content');
+    
+    if (date && time) {
+        summary.innerHTML = `
+            <div style="display:grid;gap:0.75rem;">
+                <div style="display:flex;justify-content:space-between;"><span>Service:</span><strong>${selectedServiceName}</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Date:</span><strong>${date}</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Time:</span><strong>${time}</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Duration:</span><strong>${selectedServiceDuration} min</strong></div>
+                <hr style="border-color:var(--border);">
+                <div style="display:flex;justify-content:space-between;font-size:1.2rem;"><span>Total:</span><strong style="color:var(--emerald);">$${selectedServicePrice}</strong></div>
+            </div>
+        `;
+    }
+}
+
+// Booking type toggle
+document.querySelectorAll('.booking-type-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.booking-type-btn').forEach(b => { b.className = 'btn btn-outline booking-type-btn'; b.style.flex = '1'; b.style.padding = '1rem'; });
+        this.className = 'btn btn-primary booking-type-btn';
+        this.style.flex = '1';
+        this.style.padding = '1rem';
+        
+        document.getElementById('address-section').style.display = this.dataset.bookingType === 'home_service' ? 'block' : 'none';
+    });
+});
+
+// CEO request toggle
+document.getElementById('ceo-request').addEventListener('change', function() {
+    document.getElementById('ceo-notes-section').style.display = this.checked ? 'block' : 'none';
+});
+
+// Category filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => { b.className = 'btn btn-sm btn-outline filter-btn'; });
+        this.className = 'btn btn-sm btn-primary filter-btn';
+        
+        const category = this.dataset.category;
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+        });
+    });
+});
+
+// Fetch available slots
+document.getElementById('booking-date').addEventListener('change', async function() {
+    const date = this.value;
+    if (!date || !selectedServiceId) return;
+    
+    const response = await fetch(`/api/available-slots?date=${date}&service_id=${selectedServiceId}`);
+    const data = await response.json();
+    
+    const container = document.getElementById('time-slots');
+    if (data.slots && data.slots.length > 0) {
+        container.innerHTML = data.slots.map(slot => `
+            <button type="button" class="time-slot-btn" data-time="${slot}" 
+                style="padding:0.6rem;border:2px solid var(--border);border-radius:var(--radius);background:white;cursor:pointer;font-size:0.85rem;transition:all 0.2s;"
+                onmouseover="this.style.borderColor='var(--emerald)'" 
+                onmouseout="this.style.borderColor='var(--border)'"
+                onclick="selectTimeSlot(this, '${slot}')">${slot}</button>
+        `).join('');
+    } else {
+        container.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:2rem;">No slots available for this date</p>';
+    }
+});
+
+function selectTimeSlot(btn, time) {
+    document.querySelectorAll('.time-slot-btn').forEach(b => { b.style.borderColor = 'var(--border)'; b.style.background = 'white'; b.style.color = 'var(--text)'; });
+    btn.style.borderColor = 'var(--emerald)';
+    btn.style.background = 'var(--emerald)';
+    btn.style.color = 'white';
+    document.getElementById('booking-time').value = time;
+}
+</script>
+{% endblock %}

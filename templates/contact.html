@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Nova Room Spa - Get in Touch{% endblock %}
+{% block meta_description %}Contact Nova Room Spa in Texas. Book appointments, ask questions, or reach our support team. Phone: +1 (512) 563-7928{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Contact</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+            <!-- Contact Form -->
+            <div data-reveal="left">
+                <h2 style="font-size:1.8rem;margin-bottom:0.5rem;">Send Us a Message</h2>
+                <p style="color:var(--text-muted);margin-bottom:2rem;">We'd love to hear from you. Fill out the form below and we'll get back to you within 24 hours.</p>
+                
+                <form method="POST" action="{{ url_for('contact') }}" data-validate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <select name="subject" class="form-control" required>
+                                <option value="">Select a subject</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Booking Question">Booking Question</option>
+                                <option value="Service Information">Service Information</option>
+                                <option value="Membership">Membership</option>
+                                <option value="Gift Cards">Gift Cards</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Message *</label>
+                        <textarea name="message" class="form-control" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">✉️ Send Message</button>
+                </form>
+            </div>
+            
+            <!-- Contact Info -->
+            <div data-reveal="right">
+                <!-- Info Card -->
+                <div style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1.5rem;">
+                    <h3 style="margin-bottom:1.5rem;">📞 Contact Information</h3>
+                    
+                    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+                        <div style="width:45px;height:45px;border-radius:50%;background:rgba(13,148,136,0.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📞</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Phone</h4>
+                            <a href="tel:+15125637928" style="font-size:1.1rem;font-weight:600;color:var(--emerald);">{{ company.phone }}</a>
+                            <span style="font-size:0.8rem;color:var(--text-muted);display:block;">Available during business hours</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+                        <div style="width:45px;height:45px;border-radius:50%;background:rgba(13,148,136,0.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">✉️</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Email</h4>
+                            <a href="mailto:{{ company.email }}" style="font-size:1rem;font-weight:600;color:var(--emerald);">help@novaroom.us</a>
+                            <span style="font-size:0.8rem;color:var(--text-muted);display:block;">We respond within 24 hours</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+                        <div style="width:45px;height:45px;border-radius:50%;background:rgba(13,148,136,0.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📍</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Location</h4>
+                            <p style="font-weight:600;">1020 Raiford Rd, Carrollton, TX 75007</p>
+                            <span style="font-size:0.8rem;color:var(--text-muted);display:block;">Serving all of United States</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex;gap:1rem;">
+                        <div style="width:45px;height:45px;border-radius:50%;background:rgba(13,148,136,0.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🕐</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Business Hours</h4>
+                            <div style="font-size:0.9rem;color:var(--text);">
+                                <div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>Monday - Friday</span><span style="font-weight:600;">9 AM - 6 PM</span></div>
+                                <div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>Saturday</span><span style="font-weight:600;">10 AM - 4 PM</span></div>
+                                <div style="display:flex;justify-content:space-between;padding:0.25rem 0;"><span>Sunday</span><span style="color:#e74c3c;font-weight:600;">Closed</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div style="background:var(--white);border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);">
+                    <h4 style="margin-bottom:1rem;">🔗 Quick Links</h4>
+                    <div style="display:grid;gap:0.5rem;">
+                        <a href="{{ url_for('book') }}" style="display:flex;align-items:center;gap:0.75rem;color:var(--text);text-decoration:none;padding:0.5rem;border-radius:var(--radius);transition:all 0.2s;" onmouseover="this.style.background='rgba(13,148,136,0.06)'" onmouseout="this.style.background='transparent'">📅 Book Appointment</a>
+                        <a href="{{ url_for('services') }}" style="display:flex;align-items:center;gap:0.75rem;color:var(--text);text-decoration:none;padding:0.5rem;border-radius:var(--radius);transition:all 0.2s;" onmouseover="this.style.background='rgba(13,148,136,0.06)'" onmouseout="this.style.background='transparent'">✨ View Services</a>
+                        <a href="{{ url_for('faq') }}" style="display:flex;align-items:center;gap:0.75rem;color:var(--text);text-decoration:none;padding:0.5rem;border-radius:var(--radius);transition:all 0.2s;" onmouseover="this.style.background='rgba(13,148,136,0.06)'" onmouseout="this.style.background='transparent'">❓ FAQ</a>
+                        <a href="{{ url_for('memberships') }}" style="display:flex;align-items:center;gap:0.75rem;color:var(--text);text-decoration:none;padding:0.5rem;border-radius:var(--radius);transition:all 0.2s;" onmouseover="this.style.background='rgba(13,148,136,0.06)'" onmouseout="this.style.background='transparent'">🏆 Memberships</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Preview -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Quick Answers</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="max-width:700px;margin:0 auto;">
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    How do I book an appointment?
+                    <span style="font-size:1.2rem;transition:transform 0.3s;">▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);line-height:1.7;">
+                    You can book online through our website, call us at {{ company.phone }}, or email us at {{ company.email }}. Online booking is available 24/7.
+                </div>
+            </div>
+            
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    What is your cancellation policy?
+                    <span style="font-size:1.2rem;transition:transform 0.3s;">▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);line-height:1.7;">
+                    We require 24-hour notice for cancellations. Late cancellations may be subject to a fee.
+                </div>
+            </div>
+            
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    Do you offer home massage services?
+                    <span style="font-size:1.2rem;transition:transform 0.3s;">▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);line-height:1.7;">
+                    Yes! We offer luxury home massage services starting at $1,200. Our therapist brings all necessary equipment to your location.
+                </div>
+            </div>
+            
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    What payment methods do you accept?
+                    <span style="font-size:1.2rem;transition:transform 0.3s;">▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);line-height:1.7;">
+                    We accept Gift Cards, Cash App, PayPal, and Bitcoin. Payment details are provided during the booking process.
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('faq') }}" class="btn btn-outline btn-lg">View All FAQs →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Experience Luxury?</h2>
+        <p>Book your appointment today and discover the Nova Room difference.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">📅 Book Now</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleFAQ(btn) {
+        const content = btn.nextElementSibling;
+        const arrow = btn.querySelector('span');
+        const isOpen = content.style.display === 'block';
+        
+        // Close all
+        document.querySelectorAll('.faq-answer, [style*="display:none;padding:0 1.5rem"]').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('button span').forEach(s => s.style.transform = 'rotate(0deg)');
+        
+        // Toggle current
+        if (!isOpen) {
+            content.style.display = 'block';
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Messages - Admin{% endblock %}
+{% block content %}
+<div style="display:flex;min-height:100vh;">
+    <aside style="width:260px;background:var(--dark);color:white;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;padding:1rem 0;">
+        <div style="padding:1rem 1.5rem;text-align:center;"><a href="{{ url_for('admin_dashboard') }}" style="color:white;text-decoration:none;font-size:1.2rem;font-weight:700;">⬅ Admin</a></div>
+    </aside>
+    <main style="flex:1;margin-left:260px;padding:2rem;">
+        <h1>💬 Messages & Booking Requests</h1>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+            <div>
+                <h3>Contact Messages</h3>
+                {% for msg in messages %}
+                <div style="background:white;padding:1rem;border-radius:var(--radius-lg);margin-bottom:1rem;box-shadow:var(--shadow);">
+                    <strong>{{ msg.name }}</strong> ({{ msg.email }})<br>
+                    <small>{{ msg.subject }}</small>
+                    <p>{{ msg.message }}</p>
+                    <span style="font-size:0.75rem;color:var(--text-muted);">{{ msg.created_at.strftime('%b %d, %Y %H:%M') }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div>
+                <h3>Pending Bookings</h3>
+                {% for b in bookings %}
+                <div style="background:white;padding:1rem;border-radius:var(--radius-lg);margin-bottom:1rem;box-shadow:var(--shadow);">
+                    <strong>{{ b.booking_number }}</strong> - {{ b.service.name }}<br>
+                    Client: {{ b.client.full_name if b.client else 'Guest' }}<br>
+                    Date: {{ b.booking_date }} | Total: ${{ "%.0f"|format(b.total) }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

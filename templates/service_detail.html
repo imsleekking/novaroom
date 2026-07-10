@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.name }} - Nova Room Spa{% endblock %}
+{% block meta_description %}{{ service.short_description or service.description[:160] }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>{{ service.name }}</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <a href="{{ url_for('services') }}">Services</a>
+            <span class="separator">/</span>
+            <span>{{ service.name }}</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Service Detail Section -->
+<section class="section">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+            <!-- Service Image -->
+            <div data-reveal="left">
+                {% if service.image %}
+                <img src="{{ service.image }}" alt="{{ service.name }}" style="border-radius:var(--radius-xl);width:100%;box-shadow:var(--shadow-lg);">
+                {% else %}
+                <div style="background:linear-gradient(135deg,#0d9488,#115e59);height:450px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:5rem;color:rgba(255,255,255,0.3);">✦</div>
+                {% endif %}
+            </div>
+            
+            <!-- Service Info -->
+            <div data-reveal="right">
+                <span class="service-category">{{ service.category }}</span>
+                <h2 style="font-size:2.5rem;margin-bottom:1rem;">{{ service.name }}</h2>
+                
+                <div class="service-meta" style="margin-bottom:1.5rem;">
+                    <span style="font-size:0.9rem;color:var(--text-muted);">
+                        <i class="icon-clock"></i> {{ service.duration }} minutes
+                    </span>
+                </div>
+                
+                <div style="margin-bottom:1.5rem;">
+                    <span style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);">${{ "%.0f"|format(service.price) }}</span>
+                    
+                    {% if service.is_home_service and service.home_service_price %}
+                    <div style="background:var(--cream);padding:1rem 1.5rem;border-radius:var(--radius-lg);margin-top:1rem;">
+                        <strong>🏠 Home Service Available</strong>
+                        <p style="font-size:1.5rem;color:var(--emerald);margin:0.25rem 0;">${{ "%.0f"|format(service.home_service_price) }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div style="font-size:1.05rem;line-height:1.8;color:var(--text);margin-bottom:2rem;">
+                    {{ service.description | safe if service.description else 'Experience our luxurious ' + service.name.lower() + ' treatment.' }}
+                </div>
+                
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+                    <span style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.5rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;">✓ Expert therapists</span>
+                    <span style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.5rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;">✓ Premium products</span>
+                    <span style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.5rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;">✓ Satisfaction guaranteed</span>
+                </div>
+                
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book This Service</a>
+                    {% if service.is_home_service %}
+                    <a href="{{ url_for('book') }}" class="btn btn-outline btn-lg">Book Home Service</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What to Expect -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What to Expect</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;">
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:1rem;">👋</div>
+                <h3>Arrival & Consultation</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;">Upon arrival, you'll be greeted by our friendly staff and complete a brief consultation.</p>
+            </div>
+            
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:1rem;">💆</div>
+                <h3>The Treatment</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;">Relax in our serene treatment room as our expert therapist provides your chosen service.</p>
+            </div>
+            
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:1rem;">🍵</div>
+                <h3>Post-Treatment</h3>
+                <p style="color:var(--text-muted);font-size:0.9rem;">Enjoy complimentary herbal tea and receive personalized aftercare recommendations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews Section -->
+{% if reviews %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Client Reviews</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+            {% for review in reviews %}
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="color:var(--gold);margin-bottom:0.75rem;font-size:1.1rem;">
+                    {% for i in range(5) %}
+                    {{ '★' if i < review.rating else '☆' }}
+                    {% endfor %}
+                </div>
+                <p style="font-family:var(--font-accent);font-size:1rem;font-style:italic;line-height:1.6;margin-bottom:1rem;">"{{ review.content }}"</p>
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--teal));color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;">
+                        {{ review.author.first_name[0] }}{{ review.author.last_name[0] }}
+                    </div>
+                    <div>
+                        <strong style="font-size:0.9rem;">{{ review.author.first_name }} {{ review.author.last_name[0] }}.</strong>
+                        <span style="font-size:0.8rem;color:var(--text-muted);display:block;">{{ review.created_at.strftime('%B %d, %Y') }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Related Services -->
+{% if related %}
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Related Services</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="services-grid">
+            {% for rel_service in related %}
+            <div class="service-card hover-lift">
+                <div class="service-image">
+                    {% if rel_service.image %}
+                    <img src="{{ rel_service.image }}" alt="{{ rel_service.name }}" loading="lazy">
+                    {% else %}
+                    <div style="background:linear-gradient(135deg,#0d9488,#115e59);height:200px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.3);">✦</div>
+                    {% endif %}
+                </div>
+                <div class="service-body">
+                    <span class="service-category">{{ rel_service.category }}</span>
+                    <h3>{{ rel_service.name }}</h3>
+                    <div class="service-price">${{ "%.0f"|format(rel_service.price) }}</div>
+                    <a href="{{ url_for('service_detail', slug=rel_service.slug) }}" class="btn btn-outline btn-sm">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Experience {{ service.name }}?</h2>
+        <p>Book your appointment now and let our expert therapists take care of you.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Now</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Nova Room Spa{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="container">
+        <div class="error-content text-center">
+            <div class="error-code">404</div>
+            <h1>Page Not Found</h1>
+            <p>The page you're looking for doesn't exist or has been moved.</p>
+            <div class="error-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                    <i class="icon-home"></i> Back to Home
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-lg">
+                    <i class="icon-message-circle"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}{% if login_mode %}Sign In{% else %}Create Account{% endif %} - Nova Room Spa{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cream);padding:2rem;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;width:100%;background:var(--white);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);">
+        
+        <!-- Form Side -->
+        <div style="padding:3rem 2.5rem;">
+            <div style="text-align:center;margin-bottom:2rem;">
+                <span class="logo-text" style="font-size:1.5rem;">NOVA ROOM</span>
+                <h1 style="font-size:1.6rem;margin-top:1rem;">{% if login_mode %}Welcome Back{% else %}Create Account{% endif %}</h1>
+                <p style="color:var(--text-muted);font-size:0.9rem;">
+                    {% if login_mode %}Sign in to manage your bookings{% else %}Join Nova Room for exclusive benefits{% endif %}
+                </p>
+            </div>
+            
+            {% if login_mode %}
+            <!-- LOGIN FORM -->
+            <form method="POST" action="{{ url_for('login') }}" data-validate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="form-control" required placeholder="your@email.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                    <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;">
+                        <input type="checkbox" name="remember" style="accent-color:var(--emerald);"> Remember me
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+            </form>
+            
+            <div style="text-align:center;margin-top:1.5rem;">
+                <p style="font-size:0.9rem;">Don't have an account? <a href="{{ url_for('register') }}" style="font-weight:600;">Create one here</a></p>
+            </div>
+            {% else %}
+            <!-- REGISTER FORM -->
+            <form method="POST" action="{{ url_for('register') }}" data-validate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control" required placeholder="Doe">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="form-control" required placeholder="your@email.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control" required placeholder="Choose a username" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required placeholder="Minimum 8 characters" autocomplete="new-password">
+                    <div style="height:4px;background:var(--border);border-radius:2px;margin-top:0.5rem;overflow:hidden;">
+                        <div class="strength-bar" style="height:100%;width:0%;background:var(--emerald);border-radius:2px;transition:all 0.3s;"></div>
+                    </div>
+                    <small class="strength-text" style="color:var(--text-muted);"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-control" required placeholder="Repeat your password" autocomplete="new-password">
+                </div>
+                
+                <div style="margin-bottom:1rem;">
+                    <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;font-size:0.85rem;">
+                        <input type="checkbox" required style="accent-color:var(--emerald);margin-top:0.2rem;">
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+            </form>
+            
+            <div style="text-align:center;margin-top:1.5rem;">
+                <p style="font-size:0.9rem;">Already have an account? <a href="{{ url_for('login') }}" style="font-weight:600;">Sign in here</a></p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Image Side -->
+        <div style="background:linear-gradient(135deg,var(--dark),var(--dark-light));display:flex;align-items:center;justify-content:center;padding:3rem;color:white;text-align:center;">
+            <div>
+                <h2 style="color:white;font-size:1.8rem;margin-bottom:1rem;">
+                    {% if login_mode %}Welcome Back!{% else %}Join Nova Room{% endif %}
+                </h2>
+                <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem;">
+                    {% if login_mode %}
+                    Sign in to access your bookings, rewards, and exclusive member benefits.
+                    {% else %}
+                    Create an account to enjoy quick booking, rewards points, and exclusive offers.
+                    {% endif %}
+                </p>
+                <div style="text-align:left;display:inline-block;">
+                    <div style="padding:0.4rem 0;color:rgba(255,255,255,0.85);">✓ Easy online booking</div>
+                    <div style="padding:0.4rem 0;color:rgba(255,255,255,0.85);">✓ Manage appointments</div>
+                    <div style="padding:0.4rem 0;color:rgba(255,255,255,0.85);">✓ Exclusive member offers</div>
+                    <div style="padding:0.4rem 0;color:rgba(255,255,255,0.85);">✓ Earn rewards points</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Password strength
+    const passwordInput = document.getElementById('password');
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function() {
+            const p = this.value;
+            let strength = 0;
+            if (p.length >= 8) strength++;
+            if (/[a-z]/.test(p) && /[A-Z]/.test(p)) strength++;
+            if (/\d/.test(p)) strength++;
+            if (/[^a-zA-Z\d]/.test(p)) strength++;
+            
+            const bar = document.querySelector('.strength-bar');
+            const text = document.querySelector('.strength-text');
+            if (bar) bar.style.width = (strength/4)*100 + '%';
+            const colors = ['#e74c3c','#f39c12','#2ecc71','#27ae60'];
+            if (bar) bar.style.backgroundColor = colors[strength-1] || '#e0e0e0';
+            const levels = ['Weak','Fair','Good','Strong'];
+            if (text) text.textContent = strength > 0 ? levels[strength-1] : '';
+        });
+    }
+</script>
+{% endblock %}

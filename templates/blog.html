@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - Nova Room Spa Wellness Tips & Insights{% endblock %}
+{% block meta_description %}Read wellness tips, spa insights, and luxury lifestyle articles from Nova Room Spa experts.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Blog & Wellness Insights</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Blog</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="section">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:3rem;align-items:start;">
+            <!-- Main Content -->
+            <div>
+                <!-- Category Filter -->
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;">
+                    <a href="{{ url_for('blog') }}" class="btn btn-sm {{ 'btn-primary' if not request.args.get('category') else 'btn-outline' }}">All Posts</a>
+                    {% for cat in categories %}
+                    <a href="{{ url_for('blog', category=cat[0]) }}" class="btn btn-sm {{ 'btn-primary' if request.args.get('category') == cat[0] else 'btn-outline' }}">{{ cat[0] }}</a>
+                    {% endfor %}
+                </div>
+                
+                <!-- Blog Posts Grid -->
+                {% if posts.items %}
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;">
+                    {% for post in posts.items %}
+                    <article style="background:var(--white);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:var(--transition);">
+                        <div style="position:relative;height:200px;overflow:hidden;">
+                            <a href="{{ url_for('blog_post', slug=post.slug) }}">
+                                {% if post.featured_image %}
+                                <img src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                                {% else %}
+                                <div style="background:linear-gradient(135deg,var(--emerald),var(--teal));height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.3);">📝</div>
+                                {% endif %}
+                            </a>
+                            {% if post.category %}
+                            <span style="position:absolute;top:0.75rem;left:0.75rem;background:linear-gradient(135deg,var(--emerald),var(--teal));color:white;padding:0.25rem 0.75rem;border-radius:50px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;">{{ post.category }}</span>
+                            {% endif %}
+                        </div>
+                        <div style="padding:1.5rem;">
+                            <div style="display:flex;gap:1rem;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem;">
+                                <span>📅 {{ post.published_at.strftime('%b %d, %Y') }}</span>
+                                <span>⏱ {{ post.read_time or 5 }} min read</span>
+                            </div>
+                            <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:0.5rem;">
+                                <a href="{{ url_for('blog_post', slug=post.slug) }}" style="color:var(--dark);text-decoration:none;">{{ post.title }}</a>
+                            </h3>
+                            <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:1rem;">
+                                {{ post.excerpt[:120] if post.excerpt else post.content[:120] }}...
+                            </p>
+                            <a href="{{ url_for('blog_post', slug=post.slug) }}" style="color:var(--emerald);font-weight:600;font-size:0.85rem;text-decoration:none;">
+                                Read More →
+                            </a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if posts.pages > 1 %}
+                <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:3rem;">
+                    {% if posts.has_prev %}
+                    <a href="{{ url_for('blog', page=posts.prev_num, category=request.args.get('category')) }}" class="btn btn-sm btn-outline">← Previous</a>
+                    {% endif %}
+                    {% for page_num in posts.iter_pages() %}
+                        {% if page_num %}
+                        <a href="{{ url_for('blog', page=page_num, category=request.args.get('category')) }}" class="btn btn-sm {{ 'btn-primary' if page_num == posts.page else 'btn-outline' }}">{{ page_num }}</a>
+                        {% else %}
+                        <span style="padding:0.5rem;">...</span>
+                        {% endif %}
+                    {% endfor %}
+                    {% if posts.has_next %}
+                    <a href="{{ url_for('blog', page=posts.next_num, category=request.args.get('category')) }}" class="btn btn-sm btn-outline">Next →</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <div style="text-align:center;padding:4rem 0;">
+                    <div style="font-size:4rem;margin-bottom:1rem;">📝</div>
+                    <h3>No Posts Found</h3>
+                    <p style="color:var(--text-muted);">Check back soon for new wellness articles and spa insights.</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Sidebar -->
+            <aside>
+                <!-- Search -->
+                <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1.5rem;">
+                    <h4 style="margin-bottom:1rem;">🔍 Search</h4>
+                    <div style="display:flex;gap:0.5rem;">
+                        <input type="text" id="blog-search" placeholder="Search articles..." style="flex:1;padding:0.6rem 1rem;border:2px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:0.9rem;">
+                        <button type="button" class="btn btn-primary btn-sm">Search</button>
+                    </div>
+                </div>
+                
+                <!-- Categories -->
+                <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1.5rem;">
+                    <h4 style="margin-bottom:1rem;">📂 Categories</h4>
+                    <ul style="list-style:none;">
+                        {% for cat in categories %}
+                        <li style="margin-bottom:0.5rem;">
+                            <a href="{{ url_for('blog', category=cat[0]) }}" style="display:flex;justify-content:space-between;color:var(--text);text-decoration:none;font-size:0.9rem;padding:0.4rem 0;border-bottom:1px solid var(--border);">
+                                {{ cat[0] }}
+                                <span style="color:var(--emerald);font-weight:600;">→</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <!-- Recent Posts -->
+                {% if recent_posts %}
+                <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:1.5rem;">
+                    <h4 style="margin-bottom:1rem;">🕐 Recent Posts</h4>
+                    {% for recent in recent_posts %}
+                    <a href="{{ url_for('blog_post', slug=recent.slug) }}" style="display:flex;gap:0.75rem;padding:0.75rem 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);">
+                        <div style="width:60px;height:60px;border-radius:var(--radius);overflow:hidden;flex-shrink:0;">
+                            {% if recent.featured_image %}
+                            <img src="{{ recent.featured_image }}" alt="{{ recent.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                            {% else %}
+                            <div style="background:linear-gradient(135deg,var(--emerald),var(--teal));height:100%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;">📝</div>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <h5 style="font-size:0.85rem;margin-bottom:0.25rem;line-height:1.4;">{{ recent.title[:50] }}...</h5>
+                            <span style="font-size:0.75rem;color:var(--text-muted);">{{ recent.published_at.strftime('%b %d, %Y') }}</span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <!-- Newsletter -->
+                <div style="background:linear-gradient(135deg,var(--emerald),var(--teal));border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);color:white;margin-bottom:1.5rem;">
+                    <h4 style="color:white;margin-bottom:0.75rem;">📧 Stay Updated</h4>
+                    <p style="color:rgba(255,255,255,0.85);font-size:0.85rem;margin-bottom:1rem;">Get wellness tips and exclusive offers delivered to your inbox.</p>
+                    <input type="email" placeholder="Your email address" style="width:100%;padding:0.6rem 1rem;border:none;border-radius:50px;font-family:var(--font-body);font-size:0.85rem;margin-bottom:0.5rem;">
+                    <button class="btn btn-primary btn-block btn-sm" style="background:white;color:var(--emerald);">Subscribe</button>
+                </div>
+                
+                <!-- Tags -->
+                <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);">
+                    <h4 style="margin-bottom:1rem;">🏷 Popular Tags</h4>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Massage</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Wellness</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Self Care</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Skincare</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Relaxation</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Health</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Beauty</a>
+                        <a href="#" style="background:rgba(13,148,136,0.1);color:var(--emerald);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;text-decoration:none;font-weight:500;">Spa Tips</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

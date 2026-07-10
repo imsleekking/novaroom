@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Nova Room Spa & Wellness - Luxury Spa in Texas{% endblock %}
+{% block meta_description %}Experience luxury spa treatments at Nova Room. Book massages, facials, body treatments, and premium home massage services in Texas.{% endblock %}
+
+{% block content %}
+<!-- ============================================ -->
+<!-- HERO SECTION -->
+<!-- ============================================ -->
+<section class="hero" id="home">
+    <div class="hero-bg-image" style="background-image: url('https://i.postimg.cc/BbTr2mMJ/7c5d65b2ccda0936960a793340a19507.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-subtitle">✦ Welcome to Nova Room ✦</span>
+            <h1>Experience <span class="highlight">Luxury Spa</span> &amp; Wellness</h1>
+            <p class="hero-description">
+                Indulge in world-class spa treatments designed to rejuvenate your body, 
+                calm your mind, and elevate your spirit.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Appointment</a>
+                <a href="#services" class="btn btn-outline-light btn-lg">Explore Services</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number">5,000+</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Luxury Services</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <a href="#services"><span>Scroll</span><i>↓</i></a>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FEATURES BAR -->
+<!-- ============================================ -->
+<section class="features-bar">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i>🌿</i></div>
+                <h4>Organic Products</h4>
+                <p>100% natural ingredients</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i>✨</i></div>
+                <h4>Expert Therapists</h4>
+                <p>Certified & experienced</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i>🏠</i></div>
+                <h4>Home Service</h4>
+                <p>Spa at your doorstep</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i>💎</i></div>
+                <h4>VIP Experience</h4>
+                <p>Exclusive treatments</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SERVICES SECTION -->
+<!-- ============================================ -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Our Services</span>
+            <h2 class="section-title">Luxury Spa Treatments</h2>
+            <div class="divider"></div>
+            <p class="section-description">Discover our range of premium spa services designed for ultimate relaxation</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Swedish Massage -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://i.postimg.cc/TwYLzsWT/c16e7ea1618d8ab36ed4c16a686aaae1.jpg" alt="Swedish Massage" loading="lazy">
+                    <span class="service-badge">Most Popular</span>
+                </div>
+                <div class="service-body">
+                    <span class="service-category">Massage Therapy</span>
+                    <h3>Swedish Massage</h3>
+                    <p>Classic relaxation massage using gentle pressure to ease tension and promote overall wellness.</p>
+                    <div class="service-meta">
+                        <span class="service-price">$120</span>
+                        <span class="service-duration">60 min</span>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-block btn-sm">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Deep Tissue Massage -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://i.postimg.cc/BbTr2mMJ/7c5d65b2ccda0936960a793340a19507.jpg" alt="Deep Tissue Massage" loading="lazy">
+                    <span class="service-badge">Featured</span>
+                </div>
+                <div class="service-body">
+                    <span class="service-category">Massage Therapy</span>
+                    <h3>Deep Tissue Massage</h3>
+                    <p>Intensive muscle therapy targeting deep layers of muscle to relieve chronic pain and tension.</p>
+                    <div class="service-meta">
+                        <span class="service-price">$150</span>
+                        <span class="service-duration">90 min</span>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-block btn-sm">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Hot Stone Therapy -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://i.postimg.cc/3NxXZRZX/1613bbfa28cc0fda8c9dc08be5e8b81c.jpg" alt="Hot Stone Therapy" loading="lazy">
+                </div>
+                <div class="service-body">
+                    <span class="service-category">Massage Therapy</span>
+                    <h3>Hot Stone Therapy</h3>
+                    <p>Smooth heated stones placed on key points of the body for deep relaxation and muscle relief.</p>
+                    <div class="service-meta">
+                        <span class="service-price">$180</span>
+                        <span class="service-duration">90 min</span>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-block btn-sm">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Luxury Facial -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://i.postimg.cc/v8t2LxGb/189eddad3fc7ae091f8139c71016b711.jpg" alt="Luxury Facial" loading="lazy">
+                </div>
+                <div class="service-body">
+                    <span class="service-category">Facial Treatment</span>
+                    <h3>Luxury Facial</h3>
+                    <p>Rejuvenating facial treatment using premium products for glowing, radiant, and youthful skin.</p>
+                    <div class="service-meta">
+                        <span class="service-price">$130</span>
+                        <span class="service-duration">60 min</span>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-block btn-sm">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Couples Massage -->
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://i.postimg.cc/qB6y4956/512624f72a307471dff9781d1019f736.jpg" alt="Couples Massage" loading="lazy">
+                    <span class="service-badge romantic">Romantic</span>
+                </div>
+                <div class="service-body">
+                    <span class="service-category">Couples Experience</span>
+                    <h3>Couples Massage</h3>
+                    <p>Share a blissful spa experience together. Includes champagne, chocolates, and rose petals.</p>
+                    <div class="service-meta">
+                        <span class="service-price">$600</span>
+                        <span class="service-duration">120 min</span>
+                    </div>
+                    <a href="{{ url_for('book') }}" class="btn btn-primary btn-block btn-sm">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- HOME MASSAGE BANNER -->
+<!-- ============================================ -->
+<section class="home-massage-section">
+    <div class="home-massage-bg" style="background-image: url('https://i.postimg.cc/8CdLQWKf/976f1a6cf8347c5e00884361255d5cd2.jpg');"></div>
+    <div class="container">
+        <div class="home-massage-content">
+            <span class="badge-pill">Signature Experience</span>
+            <h2>Luxury Home Massage</h2>
+            <p class="price-tag">$1,200</p>
+            <p class="description">The ultimate convenience — professional spa treatments delivered to your doorstep. All equipment and premium products included.</p>
+            <ul class="check-list">
+                <li>✓ Professional therapist at your home</li>
+                <li>✓ All equipment & products provided</li>
+                <li>✓ Available 7 days a week</li>
+                <li>✓ Same-day booking available</li>
+            </ul>
+            <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Home Massage</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- COUPLES BANNER -->
+<!-- ============================================ -->
+<section class="couples-section">
+    <div class="container">
+        <div class="couples-grid">
+            <div class="couples-image-wrapper">
+                <img src="https://i.postimg.cc/qB6y4956/512624f72a307471dff9781d1019f736.jpg" alt="Couples Massage Experience" loading="lazy">
+            </div>
+            <div class="couples-info">
+                <span class="badge-pill">Romantic Getaway</span>
+                <h2>Couples Massage Experience</h2>
+                <p class="price-tag">$600</p>
+                <p>Reconnect with your loved one in our luxurious couples suite. Enjoy side-by-side massages with champagne, chocolates, and a rose petal turndown.</p>
+                <ul class="check-list">
+                    <li>✓ Side-by-side treatment room</li>
+                    <li>✓ Two expert therapists</li>
+                    <li>✓ Champagne & chocolates</li>
+                    <li>✓ Rose petal ambiance</li>
+                </ul>
+                <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Couples Massage</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- TESTIMONIALS -->
+<!-- ============================================ -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Testimonials</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Absolutely amazing! Best spa in Texas. The deep tissue massage was life-changing."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">SM</div>
+                    <div><strong>Sarah M.</strong><span>VIP Member</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Coming here for 3 years. The couples massage is our favorite date night activity!"</p>
+                <div class="testimonial-author">
+                    <div class="avatar">MR</div>
+                    <div><strong>Michael R.</strong><span>Regular Client</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"The luxury facial left my skin glowing for weeks. Highly recommend!"</p>
+                <div class="testimonial-author">
+                    <div class="avatar">JL</div>
+                    <div><strong>Jennifer L.</strong><span>New Client</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CTA SECTION -->
+<!-- ============================================ -->
+<section class="cta-section">
+    <div class="container text-center">
+        <span class="section-subtitle">Ready to Relax?</span>
+        <h2>Book Your Appointment Today</h2>
+        <p>Experience the ultimate in luxury spa treatments.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Now</a>
+            <a href="tel:+15125637928" class="btn btn-outline-light btn-lg">+1 (512) 563-7928</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

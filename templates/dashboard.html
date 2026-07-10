@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - Nova Room Spa{% endblock %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div style="display:flex;min-height:100vh;">
+    <!-- Sidebar -->
+    <aside style="width:260px;background:var(--dark);color:white;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;transition:transform 0.3s;" id="dashboard-sidebar">
+        <div style="padding:1.5rem;text-align:center;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <a href="{{ url_for('home') }}" style="text-decoration:none;">
+                <span class="logo-text" style="color:white;">NOVA ROOM</span>
+            </a>
+        </div>
+        
+        <div style="padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:0.75rem;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;">
+                {{ current_user.first_name[:1] }}{{ current_user.last_name[:1] }}
+            </div>
+            <div>
+                <strong style="font-size:0.9rem;">{{ current_user.full_name }}</strong>
+                <span style="display:block;font-size:0.75rem;color:var(--emerald-light);">{{ current_user.role|title }}</span>
+            </div>
+        </div>
+        
+        <nav style="padding:1rem 0;">
+            <a href="{{ url_for('customer_dashboard') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:white;text-decoration:none;font-size:0.85rem;background:rgba(13,148,136,0.2);border-left:3px solid var(--emerald);">📊 Dashboard</a>
+            <a href="{{ url_for('customer_chat') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">💬 Chat with Us</a>
+            <a href="{{ url_for('book') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">📅 Book Appointment</a>
+            <a href="{{ url_for('gift_cards') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">🎁 Gift Cards</a>
+            <a href="{{ url_for('memberships') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">🏆 Memberships</a>
+            <a href="{{ url_for('contact') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">📞 Contact</a>
+            <div style="margin-top:1rem;"></div>
+            <a href="{{ url_for('logout') }}" style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1.5rem;color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem;" onmouseover="this.style.color='white';this.style.background='rgba(13,148,136,0.1)'" onmouseout="this.style.color='rgba(255,255,255,0.6)';this.style.background='transparent'">🚪 Logout</a>
+        </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main style="flex:1;margin-left:260px;">
+        <header style="background:var(--white);padding:0.75rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <button id="sidebar-toggle" style="background:none;border:none;font-size:1.5rem;cursor:pointer;display:none;">☰</button>
+                <h2 style="font-size:1.2rem;margin:0;">Welcome back, {{ current_user.first_name }}!</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <a href="{{ url_for('customer_chat') }}" class="btn btn-primary btn-sm">💬 Chat</a>
+                <a href="{{ url_for('book') }}" class="btn btn-primary btn-sm">➕ New Booking</a>
+            </div>
+        </header>
+        
+        <div style="padding:2rem;">
+            <!-- Stats -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;">
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow);border-left:4px solid #3498db;">
+                    <div style="font-size:0.8rem;color:var(--text-muted);">📅 Upcoming</div>
+                    <div style="font-size:2rem;font-weight:700;">{{ upcoming_bookings|length }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow);border-left:4px solid #2ecc71;">
+                    <div style="font-size:0.8rem;color:var(--text-muted);">✅ Completed</div>
+                    <div style="font-size:2rem;font-weight:700;">{{ past_bookings|length }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow);border-left:4px solid #9b59b6;">
+                    <div style="font-size:0.8rem;color:var(--text-muted);">🏆 Membership</div>
+                    <div style="font-size:1.5rem;font-weight:700;">{{ membership.plan_name if membership else 'None' }}</div>
+                </div>
+                <div style="background:white;border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow);border-left:4px solid var(--emerald);">
+                    <div style="font-size:0.8rem;color:var(--text-muted);">⭐ Points</div>
+                    <div style="font-size:2rem;font-weight:700;">0</div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;">
+                <a href="{{ url_for('book') }}" style="background:white;border-radius:var(--radius-lg);padding:1.25rem;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">📅</div>
+                    <strong>Book Appointment</strong>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">Schedule your visit</p>
+                </a>
+                <a href="{{ url_for('customer_chat') }}" style="background:white;border-radius:var(--radius-lg);padding:1.25rem;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+                    <strong>Chat with Us</strong>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">Get help instantly</p>
+                </a>
+                <a href="{{ url_for('gift_cards') }}" style="background:white;border-radius:var(--radius-lg);padding:1.25rem;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">🎁</div>
+                    <strong>Buy Gift Card</strong>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">Share the experience</p>
+                </a>
+                <a href="{{ url_for('contact') }}" style="background:white;border-radius:var(--radius-lg);padding:1.25rem;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">📞</div>
+                    <strong>Contact Us</strong>
+                    <p style="font-size:0.75rem;color:var(--text-muted);">We're here to help</p>
+                </a>
+            </div>
+            
+            <!-- Bookings -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                <div style="background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);">
+                    <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--border);"><h3 style="margin:0;">📅 Upcoming Bookings</h3></div>
+                    <div style="padding:1rem;">
+                        {% if upcoming_bookings %}
+                        {% for booking in upcoming_bookings %}
+                        <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border);">
+                            <div style="text-align:center;min-width:50px;">
+                                <div style="font-size:1.5rem;font-weight:700;">{{ booking.booking_date.strftime('%d') }}</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);">{{ booking.booking_date.strftime('%b') }}</div>
+                            </div>
+                            <div style="flex:1;">
+                                <strong>{{ booking.service.name }}</strong>
+                                <span style="display:block;font-size:0.8rem;color:var(--text-muted);">{{ booking.booking_time.strftime('%I:%M %p') }} • {{ booking.duration }}min</span>
+                            </div>
+                            <span style="padding:0.2rem 0.75rem;border-radius:50px;font-size:0.7rem;font-weight:600;
+                                {% if booking.status=='confirmed' %}background:#d1fae5;color:#065f46;
+                                {% elif booking.status=='pending' %}background:#fef3c7;color:#92400e;
+                                {% else %}background:#fee2e2;color:#991b1b;{% endif %}">{{ booking.status }}</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div style="text-align:center;padding:2rem;color:var(--text-muted);">No upcoming bookings</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div style="background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);">
+                    <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--border);"><h3 style="margin:0;">🕐 Recent History</h3></div>
+                    <div style="padding:1rem;">
+                        {% if past_bookings %}
+                        {% for booking in past_bookings %}
+                        <div style="display:flex;align-items:center;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border);">
+                            <div style="text-align:center;min-width:50px;">
+                                <div style="font-size:1.5rem;font-weight:700;">{{ booking.booking_date.strftime('%d') }}</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);">{{ booking.booking_date.strftime('%b') }}</div>
+                            </div>
+                            <div style="flex:1;"><strong>{{ booking.service.name }}</strong></div>
+                            <span style="background:#d1fae5;color:#065f46;padding:0.2rem 0.75rem;border-radius:50px;font-size:0.7rem;font-weight:600;">Completed</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div style="text-align:center;padding:2rem;color:var(--text-muted);">No past bookings</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            {% if membership %}
+            <div style="background:white;border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-top:1.5rem;">
+                <h3 style="margin-bottom:1rem;">🏆 {{ membership.plan_name }} Plan</h3>
+                <p style="color:var(--text-muted);">Valid until: {{ membership.end_date.strftime('%B %d, %Y') if membership.end_date else 'N/A' }}</p>
+                <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:0.5rem;">
+                    <div style="height:100%;width:60%;background:var(--emerald);border-radius:3px;"></div>
+                </div>
+                <span style="font-size:0.8rem;color:var(--text-muted);">60% of services used</span>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script>
+    document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('dashboard-sidebar');
+        sidebar.style.transform = sidebar.style.transform === 'translateX(0px)' ? 'translateX(-100%)' : 'translateX(0px)';
+    });
+</script>
+<style>
+    @media (max-width: 991px) { #dashboard-sidebar { transform: translateX(-100%); } #sidebar-toggle { display: block !important; } main { margin-left: 0 !important; } }
+</style>
+{% endblock %}

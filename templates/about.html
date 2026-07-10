@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}About Nova Room Spa - Luxury Wellness in Texas{% endblock %}
+{% block meta_description %}Meet Nora Rockefeller, CEO of Nova Room Spa. Discover our luxury wellness treatments and commitment to excellence in Texas.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>About Nova Room Spa</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>About Us</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+            <div data-reveal="left">
+                <img src="https://i.postimg.cc/v8t2LxGb/189eddad3fc7ae091f8139c71016b711.jpg" 
+                     alt="Nova Room Spa" 
+                     style="border-radius:var(--radius-xl);width:100%;box-shadow:var(--shadow-lg);">
+            </div>
+            <div data-reveal="right">
+                <span class="section-subtitle">About Nova Room</span>
+                <h2 class="section-title">Where Luxury Meets Wellness</h2>
+                <div class="divider"></div>
+                <p style="font-size:1.05rem;line-height:1.8;color:var(--text);margin-bottom:1rem;">
+                    Nova Room Spa was created with a simple vision: to provide a sanctuary where luxury meets 
+                    holistic wellness. Every aspect of our spa has been carefully designed to offer an escape 
+                    from the ordinary.
+                </p>
+                <p style="font-size:1.05rem;line-height:1.8;color:var(--text);margin-bottom:1.5rem;">
+                    From our serene treatment rooms to our carefully selected organic products and signature 
+                    aromatherapy blends, we ensure every visit is an unforgettable experience.
+                </p>
+                
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+                    <div style="background:var(--cream);padding:1.25rem;border-radius:var(--radius-lg);text-align:center;">
+                        <div style="font-size:2rem;margin-bottom:0.5rem;">🌿</div>
+                        <h4 style="margin-bottom:0.25rem;">Organic Products</h4>
+                        <p style="font-size:0.85rem;color:var(--text-muted);">100% natural ingredients</p>
+                    </div>
+                    <div style="background:var(--cream);padding:1.25rem;border-radius:var(--radius-lg);text-align:center;">
+                        <div style="font-size:2rem;margin-bottom:0.5rem;">✨</div>
+                        <h4 style="margin-bottom:0.25rem;">Expert Therapists</h4>
+                        <p style="font-size:0.85rem;color:var(--text-muted);">Certified professionals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CEO Section -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Leadership</span>
+            <h2 class="section-title">Meet Our CEO</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="max-width:700px;margin:0 auto;">
+            <div style="background:var(--white);border-radius:var(--radius-xl);padding:2.5rem;box-shadow:var(--shadow-lg);border:1px solid var(--border);text-align:center;">
+                <!-- CEO Image -->
+                <div style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 1.5rem;border:4px solid var(--emerald-light);box-shadow:var(--shadow-lg);">
+                    <img src="https://i.postimg.cc/MGxvRGx9/5AE2EA22-9BE2-414A-AD4F-1D374928C425.png" 
+                         alt="Nora Rockefeller" 
+                         style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                
+                <h3 style="font-size:1.8rem;margin-bottom:0.25rem;">Nora Rockefeller</h3>
+                <span style="color:var(--emerald);font-weight:600;font-size:0.9rem;text-transform:uppercase;letter-spacing:2px;">Founder & CEO</span>
+                
+                <div style="margin:1.5rem 0;padding:1.5rem;background:var(--cream);border-radius:var(--radius-lg);">
+                    <p style="font-size:1rem;line-height:1.8;color:var(--text);font-style:italic;">
+                        "At Nova Room, we don't just provide spa treatments — we create transformative experiences 
+                        that rejuvenate the body, calm the mind, and elevate the spirit. Every guest who walks 
+                        through our doors becomes part of the Nova Room family."
+                    </p>
+                </div>
+                
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                    <a href="tel:+12102547022" style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--emerald),var(--teal));color:white;padding:0.7rem 1.5rem;border-radius:50px;text-decoration:none;font-size:0.85rem;font-weight:600;box-shadow:0 4px 16px rgba(13,148,136,0.25);">
+                        📞 +1 (210) 254-7022
+                    </a>
+                    <a href="mailto:nora@novaroom.us" style="display:inline-flex;align-items:center;gap:0.5rem;border:2px solid var(--emerald);color:var(--emerald);padding:0.7rem 1.5rem;border-radius:50px;text-decoration:none;font-size:0.85rem;font-weight:600;">
+                        ✉️ nora@novaroom.us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Values -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Our Values</span>
+            <h2 class="section-title">What We Believe In</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:0.75rem;">💆</div>
+                <h4>Wellness First</h4>
+                <p style="font-size:0.9rem;color:var(--text-muted);">True beauty comes from within. Our treatments nurture body, mind, and spirit.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:0.75rem;">⭐</div>
+                <h4>Excellence</h4>
+                <p style="font-size:0.9rem;color:var(--text-muted);">Highest standards of quality in everything we do — from products to service.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:0.75rem;">🌍</div>
+                <h4>Sustainability</h4>
+                <p style="font-size:0.9rem;color:var(--text-muted);">Committed to eco-friendly practices and organic products.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2.5rem;margin-bottom:0.75rem;">🤝</div>
+                <h4>Community</h4>
+                <p style="font-size:0.9rem;color:var(--text-muted);">Building lasting relationships with our clients and local community.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section section-light">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;text-align:center;">
+            <div>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);">5,000+</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Happy Clients</div>
+            </div>
+            <div>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);">50+</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Luxury Services</div>
+            </div>
+            <div>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);">20+</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Expert Therapists</div>
+            </div>
+            <div>
+                <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--emerald);">⭐5.0</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Client Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Testimonials</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="testimonials-grid">
+            {% if testimonials %}
+                {% for testimonial in testimonials %}
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"{{ testimonial.content }}"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">{{ testimonial.client_name[:1] }}{{ testimonial.client_name.split()[-1][:1] }}</div>
+                        <div>
+                            <strong>{{ testimonial.client_name }}</strong>
+                            {% if testimonial.client_title %}
+                            <span>{{ testimonial.client_title }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Absolutely amazing experience! Best spa in Texas. The deep tissue massage was life-changing."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">SM</div>
+                        <div><strong>Sarah M.</strong><span>VIP Member</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The couples massage is our favorite date night! Champagne, roses, and incredible service."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">MR</div>
+                        <div><strong>Michael R.</strong><span>Regular Client</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Nora and her team have created something truly special. Best spa experience I've ever had."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">JL</div>
+                        <div><strong>Jennifer L.</strong><span>New Client</span></div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Experience Nova Room?</h2>
+        <p>Book your appointment today and discover the ultimate in luxury spa treatments.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">Book Your Visit</a>
+            <a href="tel:+12102547022" class="btn btn-outline-light btn-lg">+1 (210) 254-7022</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

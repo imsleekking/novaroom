@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}Membership Plans - Nova Room Spa{% endblock %}
+{% block meta_description %}Join Nova Room Spa membership for exclusive benefits, discounts, and priority booking. Monthly, quarterly, and annual plans available.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Membership Plans</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Memberships</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Membership Hero -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Become a Member</span>
+            <h2 class="section-title">Elevate Your Spa Experience</h2>
+            <div class="divider"></div>
+            <p class="section-description">Join Nova Room membership and enjoy exclusive benefits, priority booking, and significant savings on all your favorite treatments.</p>
+        </div>
+        
+        <!-- Pricing Toggle -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3rem;">
+            <span style="font-weight:600;font-size:0.9rem;">Monthly</span>
+            <label style="position:relative;display:inline-block;width:52px;height:28px;">
+                <input type="checkbox" id="billing-toggle" style="opacity:0;width:0;height:0;">
+                <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:28px;transition:0.3s;" id="toggle-bg"></span>
+                <span style="position:absolute;content:'';height:22px;width:22px;left:3px;bottom:3px;background:white;border-radius:50%;transition:0.3s;" id="toggle-dot"></span>
+            </label>
+            <span style="font-weight:600;font-size:0.9rem;">Annual</span>
+            <span style="background:var(--emerald);color:white;padding:0.25rem 0.75rem;border-radius:50px;font-size:0.75rem;font-weight:700;">Save 25%</span>
+        </div>
+        
+        <!-- Pricing Cards -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;">
+            <!-- Basic Plan -->
+            <div style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">Basic</h3>
+                <p style="color:var(--text-muted);margin-bottom:1.5rem;">Perfect for occasional relaxation</p>
+                <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--emerald);margin-bottom:0.5rem;">
+                    $<span class="monthly">99</span><span class="annual" style="display:none;">74</span><span style="font-size:1rem;color:var(--text-muted);">/mo</span>
+                </div>
+                <span class="monthly" style="font-size:0.8rem;color:var(--text-muted);">Billed monthly</span>
+                <span class="annual" style="display:none;font-size:0.8rem;color:var(--text-muted);">Billed annually ($888/yr)</span>
+                <hr style="margin:1.5rem 0;border-color:var(--border);">
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 1 massage per month</li>
+                    <li style="padding:0.4rem 0;">✓ 10% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ Standard booking priority</li>
+                    <li style="padding:0.4rem 0;">✓ Monthly wellness newsletter</li>
+                    <li style="padding:0.4rem 0;">✓ Birthday discount</li>
+                </ul>
+                <a href="#signup" class="btn btn-outline btn-block">Get Started</a>
+            </div>
+            
+            <!-- Premium Plan -->
+            <div style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow-lg);border:2px solid var(--emerald);position:relative;">
+                <span style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--emerald);color:white;padding:0.35rem 1.5rem;border-radius:50px;font-size:0.75rem;font-weight:700;">Most Popular</span>
+                <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">Premium</h3>
+                <p style="color:var(--text-muted);margin-bottom:1.5rem;">For regular spa enthusiasts</p>
+                <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--emerald);margin-bottom:0.5rem;">
+                    $<span class="monthly">249</span><span class="annual" style="display:none;">187</span><span style="font-size:1rem;color:var(--text-muted);">/qtr</span>
+                </div>
+                <span class="monthly" style="font-size:0.8rem;color:var(--text-muted);">Billed quarterly</span>
+                <span class="annual" style="display:none;font-size:0.8rem;color:var(--text-muted);">Billed annually ($2,244/yr)</span>
+                <hr style="margin:1.5rem 0;border-color:var(--border);">
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 4 massages per quarter</li>
+                    <li style="padding:0.4rem 0;">✓ 20% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ Priority booking</li>
+                    <li style="padding:0.4rem 0;">✓ Free aromatherapy upgrade</li>
+                    <li style="padding:0.4rem 0;">✓ 1 guest pass per quarter</li>
+                    <li style="padding:0.4rem 0;">✓ Exclusive member events</li>
+                </ul>
+                <a href="#signup" class="btn btn-primary btn-block">Choose Premium</a>
+            </div>
+            
+            <!-- VIP Plan -->
+            <div style="background:var(--white);border-radius:var(--radius-xl);padding:2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">VIP</h3>
+                <p style="color:var(--text-muted);margin-bottom:1.5rem;">Ultimate luxury experience</p>
+                <div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--emerald);margin-bottom:0.5rem;">
+                    $<span class="monthly">899</span><span class="annual" style="display:none;">674</span><span style="font-size:1rem;color:var(--text-muted);">/yr</span>
+                </div>
+                <span class="monthly" style="font-size:0.8rem;color:var(--text-muted);">Billed annually</span>
+                <span class="annual" style="display:none;font-size:0.8rem;color:var(--text-muted);">Billed annually ($8,088/yr)</span>
+                <hr style="margin:1.5rem 0;border-color:var(--border);">
+                <ul style="list-style:none;text-align:left;margin-bottom:1.5rem;">
+                    <li style="padding:0.4rem 0;">✓ 18 massages per year</li>
+                    <li style="padding:0.4rem 0;">✓ 30% off additional services</li>
+                    <li style="padding:0.4rem 0;">✓ VIP priority booking</li>
+                    <li style="padding:0.4rem 0;">✓ Free VIP upgrades</li>
+                    <li style="padding:0.4rem 0;">✓ 2 guest passes per quarter</li>
+                    <li style="padding:0.4rem 0;">✓ Exclusive events access</li>
+                    <li style="padding:0.4rem 0;">✓ Personal wellness consultant</li>
+                    <li style="padding:0.4rem 0;">✓ Complimentary products</li>
+                </ul>
+                <a href="#signup" class="btn btn-outline btn-block">Become VIP</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Membership Benefits</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">💎</div>
+                <h4>Exclusive Discounts</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">Save up to 30% on additional services.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">📅</div>
+                <h4>Priority Booking</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">First access to appointment slots.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">🎁</div>
+                <h4>Free Upgrades</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">Complimentary aromatherapy & hot stone.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">👥</div>
+                <h4>Guest Passes</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">Share the experience with loved ones.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">⭐</div>
+                <h4>VIP Events</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">Exclusive workshops & seminars.</p>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);">
+                <div style="font-size:2rem;margin-bottom:0.75rem;">🎀</div>
+                <h4>Product Perks</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);">Complimentary luxury products.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What Our Members Say</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"The VIP membership has been amazing! I save so much on my regular treatments and the priority booking is a game-changer."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">SM</div>
+                    <div><strong>Sarah M.</strong><span>VIP Member</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Best decision for my wellness routine. The quarterly massages keep me relaxed and the discounts are fantastic."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">MR</div>
+                    <div><strong>Michael R.</strong><span>Premium Member</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Membership FAQs</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div style="max-width:700px;margin:0 auto;">
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    Can I cancel my membership?
+                    <span>▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);">Yes, you can cancel anytime. Annual memberships can be canceled with a pro-rated refund within the first 30 days.</div>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    Do unused massages roll over?
+                    <span>▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);">Yes! Unused services roll over to the next period, up to a maximum of 2 rollover services.</div>
+            </div>
+            <div style="background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:0.75rem;">
+                <button onclick="toggleFAQ(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:var(--text);text-align:left;">
+                    Can I upgrade my membership?
+                    <span>▾</span>
+                </button>
+                <div style="display:none;padding:0 1.5rem 1.25rem;color:var(--text-muted);">Absolutely! You can upgrade at any time and only pay the difference for the remaining period.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Signup CTA -->
+<section class="cta-section" id="signup">
+    <div class="container text-center">
+        <h2>Ready to Become a Member?</h2>
+        <p>Choose your plan and start enjoying exclusive benefits today.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">🏆 Join Now</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Billing toggle
+    document.getElementById('billing-toggle').addEventListener('change', function() {
+        const isAnnual = this.checked;
+        const bg = document.getElementById('toggle-bg');
+        const dot = document.getElementById('toggle-dot');
+        
+        if (isAnnual) {
+            bg.style.background = 'var(--emerald)';
+            dot.style.left = '27px';
+        } else {
+            bg.style.background = '#ccc';
+            dot.style.left = '3px';
+        }
+        
+        document.querySelectorAll('.monthly').forEach(el => el.style.display = isAnnual ? 'none' : '');
+        document.querySelectorAll('.annual').forEach(el => el.style.display = isAnnual ? '' : 'none');
+    });
+    
+    // FAQ toggle
+    function toggleFAQ(btn) {
+        const content = btn.nextElementSibling;
+        const arrow = btn.querySelector('span');
+        const isOpen = content.style.display === 'block';
+        document.querySelectorAll('.faq-answer, [style*="display:none;padding:0 1.5rem"]').forEach(el => el.style.display = 'none');
+        if (!isOpen) { content.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; }
+        else { arrow.style.transform = 'rotate(0deg)'; }
+    }
+</script>
+{% endblock %}

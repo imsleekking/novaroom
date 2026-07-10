@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - Nova Room Spa{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>FAQ</span>
+        </nav>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <div class="container">
+        <!-- FAQ Search -->
+        <div class="faq-search">
+            <div class="search-input-wrapper">
+                <i class="icon-search"></i>
+                <input type="text" id="faq-search" placeholder="Search for answers...">
+            </div>
+        </div>
+        
+        <!-- FAQ Categories -->
+        <div class="faq-categories">
+            <button class="faq-category-btn active" data-category="all">All Questions</button>
+            {% for category in categories %}
+            <button class="faq-category-btn" data-category="{{ category[0]|lower }}">{{ category[0] }}</button>
+            {% endfor %}
+        </div>
+        
+        <!-- FAQ List -->
+        <div class="faq-container">
+            {% if faqs %}
+                {% for category in categories %}
+                <div class="faq-category-section" data-category="{{ category[0]|lower }}">
+                    <h2 class="faq-category-title">{{ category[0] }}</h2>
+                    
+                    <div class="faq-list">
+                        {% for faq in faqs %}
+                            {% if faq.category == category[0] %}
+                            <div class="faq-item" data-reveal data-category="{{ faq.category|lower }}">
+                                <button class="faq-question" onclick="toggleFAQ(this)">
+                                    <span class="question-text">{{ faq.question }}</span>
+                                    <span class="question-icon">
+                                        <i class="icon-plus"></i>
+                                    </span>
+                                </button>
+                                <div class="faq-answer">
+                                    <div class="answer-content">
+                                        {{ faq.answer | safe }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="icon-help-circle"></i>
+                    <h3>No FAQs Available</h3>
+                    <p>Check back soon for answers to common questions.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Still Have Questions -->
+<section class="section section-cream">
+    <div class="container">
+        <div class="still-questions text-center">
+            <h2>Still Have Questions?</h2>
+            <p>Can't find the answer you're looking for? Our team is here to help.</p>
+            <div class="still-questions-actions">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                    <i class="icon-message-circle"></i> Contact Us
+                </a>
+                <a href="tel:{{ company.phone }}" class="btn btn-outline btn-lg">
+                    <i class="icon-phone"></i> {{ company.phone }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // FAQ Toggle
+    function toggleFAQ(button) {
+        const faqItem = button.parentElement;
+        const isOpen = faqItem.classList.contains('active');
+        
+        // Close all FAQs in the same category
+        const category = faqItem.dataset.category;
+        document.querySelectorAll(`.faq-item[data-category="${category}"]`).forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        // Toggle clicked FAQ
+        if (!isOpen) {
+            faqItem.classList.add('active');
+        }
+    }
+    
+    // FAQ Search
+    document.getElementById('faq-search').addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase();
+        const faqItems = document.querySelectorAll('.faq-item');
+        const categorySections = document.querySelectorAll('.faq-category-section');
+        
+        let hasVisible = false;
+        
+        categorySections.forEach(section => {
+            let sectionHasVisible = false;
+            const items = section.querySelectorAll('.faq-item');
+            
+            items.forEach(item => {
+                const question = item.querySelector('.question-text').textContent.toLowerCase();
+                const answer = item.querySelector('.answer-content').textContent.toLowerCase();
+                
+                if (question.includes(query) || answer.includes(query)) {
+                    item.style.display = '';
+                    sectionHasVisible = true;
+                    hasVisible = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            section.style.display = sectionHasVisible ? '' : 'none';
+        });
+    });
+    
+    // FAQ Category Filter
+    document.querySelectorAll('.faq-category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.dataset.category;
+            
+            // Update active button
+            document.querySelectorAll('.faq-category-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter FAQ sections
+            document.querySelectorAll('.faq-category-section').forEach(section => {
+                if (category === 'all' || section.dataset.category === category) {
+                    section.style.display = '';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

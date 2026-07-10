@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - Nova Room Spa{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="container">
+        <div class="error-content text-center">
+            <div class="error-code">403</div>
+            <h1>Access Denied</h1>
+            <p>You don't have permission to access this page.</p>
+            <div class="error-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+                    <i class="icon-home"></i> Back to Home
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">
+                    <i class="icon-log-in"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

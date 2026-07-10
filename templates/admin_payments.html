@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Payments - Admin{% endblock %}
+{% block content %}
+<div style="display:flex;min-height:100vh;">
+    <aside style="width:260px;background:var(--dark);color:white;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;padding:1rem 0;">
+        <div style="padding:1rem 1.5rem;text-align:center;"><a href="{{ url_for('admin_dashboard') }}" style="color:white;text-decoration:none;font-size:1.2rem;font-weight:700;">⬅ Admin</a></div>
+    </aside>
+    <main style="flex:1;margin-left:260px;padding:2rem;">
+        <h1>💳 Payment Settings & Transactions</h1>
+        
+        <!-- Payment Settings Form -->
+        <form method="POST" action="{{ url_for('admin_payment_settings') }}" style="background:white;padding:1.5rem;border-radius:var(--radius-xl);margin-bottom:2rem;box-shadow:var(--shadow);">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h3>Payment Information (shown to customers)</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div><label>Cash App Tag</label><input type="text" name="cashapp_tag" class="form-control" value="{{ settings.get('cashapp_tag', '$NovaRoomSpa') }}"></div>
+                <div><label>Cash App Phone</label><input type="text" name="cashapp_phone" class="form-control" value="{{ settings.get('cashapp_phone', '+1 (512) 563-7928') }}"></div>
+                <div><label>PayPal Email</label><input type="email" name="paypal_email" class="form-control" value="{{ settings.get('paypal_email', 'imsleekfaith@gmail.com') }}"></div>
+                <div><label>Bitcoin Address</label><input type="text" name="btc_address" class="form-control" value="{{ settings.get('btc_address', '') }}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">💾 Save Settings</button>
+        </form>
+        
+        <!-- Recent Transactions -->
+        <h3>Recent Transactions</h3>
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;background:white;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);">
+                <thead><tr style="background:var(--cream);">
+                    <th style="padding:0.75rem;text-align:left;">Client</th><th style="padding:0.75rem;text-align:left;">Amount</th><th style="padding:0.75rem;text-align:left;">Method</th><th style="padding:0.75rem;text-align:left;">Date</th><th style="padding:0.75rem;text-align:left;">Status</th><th style="padding:0.75rem;text-align:left;">Action</th>
+                </tr></thead>
+                <tbody>
+                    {% for p in payments %}
+                    <tr style="border-bottom:1px solid var(--border);">
+                        <td style="padding:0.75rem;">{{ p.payer.full_name }}</td>
+                        <td style="padding:0.75rem;">${{ "%.0f"|format(p.amount) }}</td>
+                        <td style="padding:0.75rem;">{{ p.payment_method }}</td>
+                        <td style="padding:0.75rem;">{{ p.created_at.strftime('%b %d, %Y') }}</td>
+                        <td style="padding:0.75rem;"><span style="padding:0.2rem 0.5rem;border-radius:50px;font-size:0.75rem;{% if p.status=='completed' %}background:#d1fae5;color:#065f46;{% elif p.status=='pending' %}background:#fef3c7;color:#92400e;{% else %}background:#fee2e2;color:#991b1b;{% endif %}">{{ p.status }}</span></td>
+                        <td style="padding:0.75rem;">
+                            {% if p.status == 'pending' %}
+                            <a href="{{ url_for('admin_verify_payment', payment_id=p.id) }}" class="btn btn-sm" style="background:#2ecc71;color:white;">✅ Verify</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

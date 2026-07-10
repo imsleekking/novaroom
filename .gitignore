@@ -1,0 +1,9 @@
+venv/
+instance/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.db
+static/uploads/*

@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Nova Room Spa Luxury Experience{% endblock %}
+{% block meta_description %}Explore our luxury spa gallery. View our treatment rooms, facilities, and spa experience at Nova Room Texas.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Our Gallery</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>Gallery</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section">
+    <div class="container">
+        <!-- Category Filter -->
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Photos</button>
+            {% for cat in categories %}
+            <button class="filter-btn" data-filter="{{ cat[0]|lower|replace(' ', '-') }}">{{ cat[0] }}</button>
+            {% endfor %}
+        </div>
+        
+        <!-- Gallery Grid -->
+        {% if images.items %}
+        <div class="gallery-grid" id="gallery-grid">
+            {% for image in images.items %}
+            <div class="gallery-item" 
+                 data-category="{{ image.category|lower|replace(' ', '-') if image.category else 'all' }}"
+                 data-reveal>
+                <div class="gallery-image" onclick="openLightbox('{{ image.filename }}', '{{ image.title or '' }}', '{{ image.description or '' }}')">
+                    <img src="{{ image.thumbnail or image.filename }}" 
+                         alt="{{ image.title or 'Gallery Image' }}" 
+                         loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-content">
+                            {% if image.title %}
+                            <h4>{{ image.title }}</h4>
+                            {% endif %}
+                            {% if image.description %}
+                            <p>{{ image.description[:100] }}</p>
+                            {% endif %}
+                            <span class="zoom-icon">
+                                <i class="icon-zoom-in"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if images.pages > 1 %}
+        <div class="pagination">
+            {% if images.has_prev %}
+            <a href="{{ url_for('gallery', page=images.prev_num, category=request.args.get('category')) }}" class="page-link">
+                <i class="icon-chevron-left"></i> Previous
+            </a>
+            {% endif %}
+            
+            {% for page_num in images.iter_pages() %}
+                {% if page_num %}
+                <a href="{{ url_for('gallery', page=page_num, category=request.args.get('category')) }}" 
+                   class="page-link {{ 'active' if page_num == images.page else '' }}">
+                    {{ page_num }}
+                </a>
+                {% endif %}
+            {% endfor %}
+            
+            {% if images.has_next %}
+            <a href="{{ url_for('gallery', page=images.next_num, category=request.args.get('category')) }}" class="page-link">
+                Next <i class="icon-chevron-right"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="empty-state">
+            <i class="icon-image"></i>
+            <h3>No Images Available</h3>
+            <p>Gallery images coming soon. Check back to see our beautiful spa.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Virtual Tour Section -->
+<section class="section section-cream">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Experience</span>
+            <h2 class="section-title">Virtual Tour</h2>
+            <div class="divider"></div>
+            <p class="section-description">Take a virtual walk through our luxurious spa facilities</p>
+        </div>
+        
+        <div class="virtual-tour" data-reveal>
+            <div class="tour-placeholder">
+                <img src="{{ url_for('static', filename='images/spa-interior.jpg') }}" 
+                     alt="Nova Room Spa Interior" 
+                     loading="lazy">
+                <div class="tour-overlay">
+                    <div class="play-button">
+                        <i class="icon-play"></i>
+                    </div>
+                    <span>Virtual Tour Coming Soon</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Instagram Feed -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Follow Us</span>
+            <h2 class="section-title">@NovaRoomSpa</h2>
+            <div class="divider"></div>
+            <p>Follow us on Instagram for daily inspiration and behind-the-scenes content</p>
+        </div>
+        
+        <div class="instagram-grid stagger-children" data-reveal>
+            <div class="instagram-item">
+                <img src="{{ url_for('static', filename='images/instagram-1.jpg') }}" alt="Instagram" loading="lazy">
+                <div class="instagram-overlay">
+                    <i class="icon-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="{{ url_for('static', filename='images/instagram-2.jpg') }}" alt="Instagram" loading="lazy">
+                <div class="instagram-overlay">
+                    <i class="icon-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="{{ url_for('static', filename='images/instagram-3.jpg') }}" alt="Instagram" loading="lazy">
+                <div class="instagram-overlay">
+                    <i class="icon-instagram"></i>
+                </div>
+            </div>
+            <div class="instagram-item">
+                <img src="{{ url_for('static', filename='images/instagram-4.jpg') }}" alt="Instagram" loading="lazy">
+                <div class="instagram-overlay">
+                    <i class="icon-instagram"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="#" class="btn btn-outline btn-lg" target="_blank">
+                <i class="icon-instagram"></i> Follow Us on Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">
+        <i class="icon-chevron-left"></i>
+    </button>
+    <div class="lightbox-content">
+        <img src="" alt="" id="lightbox-image">
+        <div class="lightbox-caption">
+            <h4 id="lightbox-title"></h4>
+            <p id="lightbox-description"></p>
+        </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">
+        <i class="icon-chevron-right"></i>
+    </button>
+</div>
+
+<!-- CTA -->
+<section class="section section-dark cta-section">
+    <div class="container text-center">
+        <h2>Want to See More?</h2>
+        <p>Book an appointment and experience the luxury of Nova Room Spa in person.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">
+            <i class="icon-calendar"></i> Book Your Visit
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Gallery Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter items
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = '';
+                    item.classList.add('fade-in');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Lightbox
+    let currentImageIndex = 0;
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    
+    function openLightbox(imageSrc, title, description) {
+        document.getElementById('lightbox-image').src = imageSrc;
+        document.getElementById('lightbox-title').textContent = title;
+        document.getElementById('lightbox-description').textContent = description;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Find current index
+        galleryItems.forEach((item, index) => {
+            const img = item.querySelector('img');
+            if (img.src === imageSrc) {
+                currentImageIndex = index;
+            }
+        });
+    }
+    
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    function navigateLightbox(direction) {
+        currentImageIndex += direction;
+        
+        if (currentImageIndex < 0) {
+            currentImageIndex = galleryItems.length - 1;
+        } else if (currentImageIndex >= galleryItems.length) {
+            currentImageIndex = 0;
+        }
+        
+        const item = galleryItems[currentImageIndex];
+        const img = item.querySelector('img');
+        const title = item.querySelector('h4')?.textContent || '';
+        const desc = item.querySelector('p')?.textContent || '';
+        
+        document.getElementById('lightbox-image').src = img.src;
+        document.getElementById('lightbox-title').textContent = title;
+        document.getElementById('lightbox-description').textContent = desc;
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('active')) return;
+        
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+    
+    // Close on overlay click
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+</script>
+{% endblock %}

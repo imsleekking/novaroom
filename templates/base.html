@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Nova Room Spa & Wellness - Luxury spa experiences in Texas. Book massages, facials, and wellness treatments.{% endblock %}">
+    <meta name="keywords" content="luxury spa, massage, texas spa, wellness, home massage, vip spa, facial, body treatment, couples massage, manicure, pedicure">
+    <meta name="author" content="Nova Room Spa">
+    <meta name="robots" content="index, follow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0d9488">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}Nova Room Spa & Wellness - Luxury Spa in Texas{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Experience ultimate luxury and relaxation at Nova Room Spa.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <meta property="og:site_name" content="Nova Room Spa & Wellness">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nova Room Spa & Wellness">
+    <meta name="twitter:description" content="Experience ultimate luxury and relaxation at Nova Room Spa">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d9488' rx='6'/><text x='16' y='22' text-anchor='middle' fill='white' font-family='serif' font-size='18' font-weight='bold'>N</text></svg>">
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <title>{% block title %}Nova Room Spa & Wellness - Luxury Spa in Texas{% endblock %}</title>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            ✨ Home Massage $1,200 &nbsp;|&nbsp; Couples Massage $600 &nbsp;|&nbsp; Manicure $65 &nbsp;|&nbsp; 
+            <a href="{{ url_for('book') }}">Book Now →</a>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <nav class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo">
+                <span class="logo-text">NOVA ROOM</span>
+            </a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" id="menu-toggle">
+                <span></span><span></span><span></span>
+            </button>
+            
+            <div class="nav-overlay" id="nav-overlay"></div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{{ url_for('services') }}" class="{% if request.endpoint == 'services' %}active{% endif %}">Services</a></li>
+                <li><a href="{{ url_for('memberships') }}" class="{% if request.endpoint == 'memberships' %}active{% endif %}">Memberships</a></li>
+                <li><a href="{{ url_for('gift_cards') }}" class="{% if request.endpoint == 'gift_cards' %}active{% endif %}">Gift Cards</a></li>
+                <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+                
+                {% if current_user.is_authenticated %}
+                <li><a href="{{ url_for('customer_chat') }}" class="{% if request.endpoint == 'customer_chat' %}active{% endif %}">💬 Chat</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="dropdown-toggle user-menu">
+                        <span class="user-avatar-sm">{{ current_user.first_name[:1] }}{{ current_user.last_name[:1] }}</span>
+                        {{ current_user.first_name }}
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('dashboard') }}">📊 Dashboard</a></li>
+                        <li><a href="{{ url_for('customer_dashboard') }}">📅 My Bookings</a></li>
+                        <li><a href="{{ url_for('customer_chat') }}">💬 Chat with Us</a></li>
+                        {% if current_user.is_admin %}
+                        <li class="dropdown-divider"></li>
+                        <li><a href="{{ url_for('admin_dashboard') }}">🛡️ Admin Panel</a></li>
+                        {% endif %}
+                        <li class="dropdown-divider"></li>
+                        <li><a href="{{ url_for('logout') }}">🚪 Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}" class="btn-login">Sign In</a></li>
+                {% endif %}
+                
+                <li><a href="{{ url_for('book') }}" class="btn-book-now">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    <span class="alert-icon">
+                        {% if category == 'success' %}✓{% elif category == 'error' %}✕{% elif category == 'warning' %}⚠{% else %}ℹ{% endif %}
+                    </span>
+                    <span class="alert-message">{{ message }}</span>
+                    <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo-text">NOVA ROOM</h3>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Experience the ultimate in luxury spa treatments and wellness services in Texas.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('services') }}">Our Services</a></li>
+                        <li><a href="{{ url_for('book') }}">Book Appointment</a></li>
+                        <li><a href="{{ url_for('memberships') }}">Memberships</a></li>
+                        <li><a href="{{ url_for('gift_cards') }}">Gift Cards</a></li>
+                        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Popular Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('services') }}">Swedish Massage - $120</a></li>
+                        <li><a href="{{ url_for('services') }}">Deep Tissue - $150</a></li>
+                        <li><a href="{{ url_for('services') }}">Hot Stone - $180</a></li>
+                        <li><a href="{{ url_for('services') }}">Couples Massage - $600</a></li>
+                        <li><a href="{{ url_for('services') }}">Home Massage - $1,200</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                        📞 <a href="tel:+15125637928" style="color: rgba(255,255,255,0.8);">+1 (512) 563-7928</a>
+                    </p>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                        ✉️ <a href="mailto:help@novaroom.us" style="color: rgba(255,255,255,0.8);">help@novaroom.us</a>
+                    </p>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">📍 1020 Raiford Rd, Carrollton, TX 75007</p>
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem;">
+                        Mon-Fri: 9AM-6PM | Sat: 10AM-4PM | Sun: Closed
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; {{ current_year }} Nova Room Spa & Wellness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

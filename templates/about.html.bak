@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}About Nova Room Spa - Luxury Wellness in Texas{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>About Nova Room Spa</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span class="separator">/</span>
+            <span>About Us</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section">
+    <div class="container">
+        <div class="about-story-grid">
+            <div class="about-story-image" data-reveal="left">
+                <img src="{{ url_for('static', filename='images/about-story.jpg') }}" 
+                     alt="Nova Room Spa Story" 
+                     loading="lazy">
+            </div>
+            <div class="about-story-content" data-reveal="right">
+                <span class="section-subtitle">Our Story</span>
+                <h2 class="section-title">A Journey of Luxury & Wellness</h2>
+                <div class="divider"></div>
+                <p>Founded in 2009, Nova Room Spa began with a simple vision: to create a sanctuary where luxury meets holistic wellness. What started as a small boutique spa has grown into one of Texas's premier wellness destinations.</p>
+                <p>Our founder, Nora Rockefeller, believed that everyone deserves access to premium spa treatments that nourish both body and soul. Today, we continue that mission with our team of expert therapists and curated selection of treatments.</p>
+                <p>Every aspect of Nova Room has been carefully designed to provide an escape from the ordinary - from our serene treatment rooms to our carefully selected organic products and our signature aromatherapy blends.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Values -->
+<section class="section section-cream">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Our Values</span>
+            <h2 class="section-title">What We Believe In</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="values-grid stagger-children">
+            <div class="value-card" data-reveal>
+                <div class="value-icon">
+                    <i class="icon-heart"></i>
+                </div>
+                <h3>Wellness First</h3>
+                <p>We believe true beauty comes from within. Our treatments focus on holistic wellness that nurtures body, mind, and spirit.</p>
+            </div>
+            
+            <div class="value-card" data-reveal>
+                <div class="value-icon">
+                    <i class="icon-star"></i>
+                </div>
+                <h3>Excellence</h3>
+                <p>From our therapists to our products, we maintain the highest standards of quality in everything we do.</p>
+            </div>
+            
+            <div class="value-card" data-reveal>
+                <div class="value-icon">
+                    <i class="icon-leaf"></i>
+                </div>
+                <h3>Sustainability</h3>
+                <p>We're committed to eco-friendly practices, using organic products and sustainable materials throughout our spa.</p>
+            </div>
+            
+            <div class="value-card" data-reveal>
+                <div class="value-icon">
+                    <i class="icon-users"></i>
+                </div>
+                <h3>Community</h3>
+                <p>We believe in building lasting relationships with our clients and contributing to our local community.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Our Team</span>
+            <h2 class="section-title">Meet the Experts</h2>
+            <div class="divider"></div>
+            <p class="section-description">Our team of certified therapists and wellness experts are dedicated to providing you with the best spa experience.</p>
+        </div>
+        
+        <div class="team-grid stagger-children">
+            {% for member in team %}
+            <div class="team-card hover-lift" data-reveal>
+                <div class="team-image">
+                    <img src="{{ member.image or url_for('static', filename='images/placeholder-team.svg') }}" 
+                         alt="{{ member.name }}" 
+                         loading="lazy">
+                    <div class="team-social">
+                        {% if member.email %}
+                        <a href="mailto:{{ member.email }}" title="Email"><i class="icon-mail"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3>{{ member.name }}</h3>
+                    <span class="team-title">{{ member.title }}</span>
+                    {% if member.specialties %}
+                    <div class="team-specialties">
+                        {% for specialty in member.specialties.split(',') %}
+                        <span class="specialty-tag">{{ specialty.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <p class="team-bio">{{ member.bio }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CEO Section -->
+<section class="section section-dark ceo-section">
+    <div class="container">
+        <div class="ceo-content">
+            <div class="ceo-quote" data-reveal>
+                <i class="icon-quote"></i>
+                <blockquote>
+                    "At Nova Room, we don't just provide spa treatments - we create transformative experiences that rejuvenate the body, calm the mind, and elevate the spirit. Every guest who walks through our doors becomes part of the Nova Room family."
+                </blockquote>
+                <div class="ceo-info">
+                    <strong>Nora Rockefeller</strong>
+                    <span>Founder & CEO, Nova Room Spa</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item text-center" data-reveal>
+                <span class="stat-number" data-counter="15">0</span>
+                <span class="stat-label">Years of Excellence</span>
+            </div>
+            <div class="stat-item text-center" data-reveal>
+                <span class="stat-number" data-counter="5000">0</span>
+                <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-item text-center" data-reveal>
+                <span class="stat-number" data-counter="50">0</span>
+                <span class="stat-label">Luxury Services</span>
+            </div>
+            <div class="stat-item text-center" data-reveal>
+                <span class="stat-number" data-counter="20">0</span>
+                <span class="stat-label">Expert Therapists</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section-cream">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Testimonials</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="testimonials-grid stagger-children">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card" data-reveal>
+                <div class="testimonial-stars">
+                    {% for i in range(5) %}
+                    <i class="icon-star filled"></i>
+                    {% endfor %}
+                </div>
+                <p class="testimonial-text">{{ testimonial.content }}</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">
+                        <img src="{{ testimonial.client_image or url_for('static', filename='images/placeholder-team.svg') }}" 
+                             alt="{{ testimonial.client_name }}" 
+                             loading="lazy">
+                    </div>
+                    <div>
+                        <p class="testimonial-name">{{ testimonial.client_name }}</p>
+                        {% if testimonial.client_title %}
+                        <p class="testimonial-role">{{ testimonial.client_title }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-dark cta-section">
+    <div class="container text-center">
+        <h2>Ready to Experience Nova Room?</h2>
+        <p>Book your appointment today and discover the ultimate in luxury spa treatments.</p>
+        <a href="{{ url_for('book') }}" class="btn btn-primary btn-lg">
+            <i class="icon-calendar"></i> Book Your Visit
+        </a>
+    </div>
+</section>
+{% endblock %}

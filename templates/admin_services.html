@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Manage Services - Admin{% endblock %}
+{% block content %}
+<div style="display:flex;min-height:100vh;">
+    <aside style="width:260px;background:var(--dark);color:white;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;padding:1rem 0;">
+        <div style="padding:1rem 1.5rem;text-align:center;"><a href="{{ url_for('admin_dashboard') }}" style="color:white;text-decoration:none;font-size:1.2rem;font-weight:700;">⬅ Admin</a></div>
+    </aside>
+    <main style="flex:1;margin-left:260px;padding:2rem;">
+        <h1>✨ Manage Services</h1>
+        
+        <!-- Add Service Form -->
+        <form method="POST" style="background:white;padding:1.5rem;border-radius:var(--radius-xl);margin-bottom:2rem;box-shadow:var(--shadow);">
+            <h3>Add New Service</h3>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div><label>Service Name</label><input type="text" name="name" class="form-control" required></div>
+                <div><label>Category</label><select name="category" class="form-control"><option>Massage</option><option>Facial</option><option>Nail Care</option><option>Home Service</option><option>Body Treatment</option></select></div>
+                <div><label>Price ($)</label><input type="number" name="price" class="form-control" step="0.01" required></div>
+                <div><label>Duration (min)</label><input type="number" name="duration" class="form-control" value="60" required></div>
+                <div><label>Image URL</label><input type="text" name="image_url" class="form-control" placeholder="https://..."></div>
+                <div>
+                    <label>Home Service?</label>
+                    <input type="checkbox" name="is_home_service"> Yes
+                    <input type="number" name="home_service_price" class="form-control" placeholder="Home price" step="0.01" style="margin-top:0.5rem;">
+                </div>
+            </div>
+            <div style="margin-top:1rem;"><label>Short Description</label><input type="text" name="short_description" class="form-control"></div>
+            <div style="margin-top:1rem;"><label>Full Description</label><textarea name="description" class="form-control" rows="3"></textarea></div>
+            <div style="margin-top:1rem;"><label><input type="checkbox" name="is_featured"> Featured on Homepage</label></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">➕ Add Service</button>
+        </form>
+        
+        <!-- Service List -->
+        <h3>Existing Services</h3>
+        <div style="display:grid;gap:1rem;">
+            {% for s in services %}
+            <div style="background:white;padding:1rem;border-radius:var(--radius-lg);display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);">
+                <div>
+                    <strong>{{ s.name }}</strong> - {{ s.category }} | ${{ "%.0f"|format(s.price) }} | {{ s.duration }}min
+                    {% if s.is_home_service %}<span style="background:var(--emerald);color:white;padding:0.15rem 0.5rem;border-radius:50px;font-size:0.7rem;">Home</span>{% endif %}
+                </div>
+                <a href="{{ url_for('admin_delete_service', service_id=s.id) }}" class="btn btn-sm" style="background:#e74c3c;color:white;" onclick="return confirm('Deactivate this service?')">🗑</a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}
